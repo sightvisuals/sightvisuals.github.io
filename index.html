@@ -1,228 +1,176 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SightVisuals — Визуалы для Minecraft</title>
-  <style>
-    :root {
-      --bg: #090a0f;
-      --card: #12151f;
-      --accent: #7c3aed;
-      --accent-hover: #9333ea;
-      --cyan: #06b6d4;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
-
-    /* Шапка */
-    header {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 20px 8%; background: rgba(18, 21, 31, 0.85);
-      backdrop-filter: blur(10px); border-bottom: 1px solid #1e293b;
-      position: sticky; top: 0; z-index: 100;
-    }
-    .logo { font-size: 24px; font-weight: 800; background: linear-gradient(90deg, var(--cyan), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer; }
-    nav { display: flex; gap: 25px; align-items: center; }
-    nav a { color: var(--muted); text-decoration: none; font-weight: 500; cursor: pointer; transition: 0.2s; }
-    nav a:hover, nav a.active { color: var(--text); }
-    .btn {
-      background: linear-gradient(90deg, var(--accent), var(--cyan));
-      color: #fff; border: none; padding: 10px 22px; border-radius: 8px;
-      font-weight: 600; cursor: pointer; transition: 0.3s; text-decoration: none; display: inline-block;
-    }
-    .btn:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 0 20px rgba(124, 58, 237, 0.4); }
-    .btn-outline { background: transparent; border: 1px solid var(--accent); }
-
-    /* Страницы */
-    .page { display: none; padding: 60px 8%; flex: 1; animation: fadeIn 0.3s ease; }
-    .page.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* Главная */
-    .hero { text-align: center; max-width: 750px; margin: 40px auto 70px; }
-    .hero h1 { font-size: 48px; line-height: 1.15; margin-bottom: 20px; }
-    .hero span { color: var(--cyan); }
-    .hero p { color: var(--muted); font-size: 18px; margin-bottom: 30px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; }
-    .card {
-      background: var(--card); padding: 28px; border-radius: 16px;
-      border: 1px solid #1e293b; transition: 0.3s;
-    }
-    .card:hover { border-color: var(--accent); transform: translateY(-5px); }
-    .card h3 { margin-bottom: 12px; color: var(--cyan); }
-    .card p { color: var(--muted); font-size: 15px; line-height: 1.5; }
-
-    /* Техподдержка */
-    .support-box { max-width: 650px; margin: 0 auto; background: var(--card); padding: 35px; border-radius: 16px; border: 1px solid #1e293b; }
-    .support-box h2 { margin-bottom: 10px; }
-    .support-box p { color: var(--muted); margin-bottom: 25px; }
-    input, textarea, select {
-      width: 100%; padding: 12px 15px; margin-bottom: 15px; border-radius: 8px;
-      border: 1px solid #334155; background: #090a0f; color: #fff; font-size: 15px;
-    }
-    input:focus, textarea:focus { outline: none; border-color: var(--cyan); }
-    .socials { display: flex; gap: 15px; margin-top: 25px; }
-
-    /* Модальное окно Входа / Регистрации */
-    .modal {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
-      justify-content: center; align-items: center; z-index: 200;
-    }
-    .modal.open { display: flex; }
-    .modal-content {
-      background: var(--card); padding: 35px; border-radius: 16px; width: 100%; max-width: 400px;
-      border: 1px solid #334155; position: relative;
-    }
-    .close { position: absolute; right: 20px; top: 15px; font-size: 24px; cursor: pointer; color: var(--muted); }
-    .tabs { display: flex; gap: 15px; margin-bottom: 20px; border-bottom: 1px solid #1e293b; padding-bottom: 10px; }
-    .tab { cursor: pointer; color: var(--muted); font-weight: 600; }
-    .tab.active { color: var(--cyan); }
-
-    footer { text-align: center; padding: 25px; color: var(--muted); font-size: 14px; border-top: 1px solid #1e293b; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SightVisuals — Бесплатные визуалы для Minecraft</title>
+<style>
+:root { --bg: #07080d; --card: #0f111a; --border: rgba(255,255,255,0.09); --accent: #6366f1; --muted: #8b92a5; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+body { background: var(--bg); color: #fff; min-height: 100vh; display: flex; flex-direction: column; }
+.banner { background: linear-gradient(90deg, #3b429f, #5b46e8, #3b429f); padding: 9px; text-align: center; font-size: 13px; }
+.banner button { background: #fff; color: #000; border: none; padding: 3px 12px; border-radius: 99px; font-weight: 700; margin-left: 10px; cursor: pointer; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 18px 8%; border-bottom: 1px solid var(--border); background: rgba(7,8,13,0.85); position: sticky; top: 0; z-index: 50; }
+.logo { font-size: 20px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.logo b { background: #fff; color: #000; padding: 2px 8px; border-radius: 6px; font-size: 14px; }
+nav { display: flex; gap: 24px; }
+nav a { color: var(--muted); cursor: pointer; font-size: 14px; font-weight: 500; }
+nav a:hover, nav a.active { color: #fff; }
+.pill { background: #fff; color: #000; border: none; padding: 9px 22px; border-radius: 99px; font-weight: 600; cursor: pointer; }
+.pill-dark { background: rgba(255,255,255,0.07); color: #fff; border: 1px solid var(--border); padding: 12px 26px; border-radius: 99px; font-weight: 500; cursor: pointer; }
+.page { display: none; flex: 1; padding: 50px 8%; }
+.page.active { display: block; }
+.hero { text-align: center; max-width: 760px; margin: 30px auto 60px; }
+.badge { display: inline-block; background: rgba(255,255,255,0.06); border: 1px solid var(--border); padding: 6px 14px; border-radius: 99px; font-size: 12px; color: #cbd5e1; margin-bottom: 20px; }
+.hero h1 { font-size: 50px; line-height: 1.1; margin-bottom: 18px; letter-spacing: -1px; }
+.hero p { color: var(--muted); font-size: 17px; margin-bottom: 28px; }
+.gui { max-width: 860px; margin: 0 auto 70px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; display: grid; grid-template-columns: 210px 1fr; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.7); }
+.gui-side { background: #0a0c12; padding: 18px; border-right: 1px solid var(--border); }
+.gui-tab { padding: 10px 12px; border-radius: 8px; color: var(--muted); cursor: pointer; font-size: 14px; margin-bottom: 6px; }
+.gui-tab.active { background: rgba(99,102,241,0.18); color: #fff; font-weight: 600; }
+.gui-body { padding: 22px; }
+.mod { display: flex; justify-content: space-between; align-items: center; padding: 13px; background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; }
+.mod small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 960px; margin: 0 auto; }
+.card { background: var(--card); border: 1px solid var(--border); padding: 24px; border-radius: 14px; }
+.card p { color: var(--muted); font-size: 14px; margin-top: 8px; line-height: 1.5; }
+.box { max-width: 600px; margin: 20px auto; background: var(--card); border: 1px solid var(--border); padding: 32px; border-radius: 16px; }
+input, textarea, select { width: 100%; padding: 12px; margin-bottom: 12px; border-radius: 8px; border: 1px solid var(--border); background: #07080d; color: #fff; }
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; z-index: 100; }
+.modal.open { display: flex; }
+.modal-box { background: var(--card); border: 1px solid var(--border); padding: 30px; border-radius: 16px; width: 90%; max-width: 380px; }
+footer { text-align: center; padding: 24px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); }
+</style>
 </head>
 <body>
+<div class="banner">✨ SightVisuals 2.0 — полностью бесплатный клиент без подписок <button onclick="go('dl')">Скачать →</button></div>
+<header>
+  <div class="logo" onclick="go('home')"><b>S</b> SightVisuals</div>
+  <nav>
+    <a onclick="go('home')" id="n-home" class="active">Главная</a>
+    <a onclick="go('dl')" id="n-dl">Скачать</a>
+    <a onclick="go('sup')" id="n-sup">Техподдержка</a>
+    <a onclick="go('cab')" id="n-cab" style="display:none">Кабинет</a>
+  </nav>
+  <button class="pill" id="authBtn" onclick="openAuth()">Войти</button>
+</header>
 
-  <header>
-    <div class="logo" onclick="showPage('home')">SightVisuals</div>
-    <nav>
-      <a onclick="showPage('home')" id="nav-home" class="active">Главная</a>
-      <a onclick="showPage('support')" id="nav-support">Техподдержка</a>
-      <button class="btn" id="auth-btn" onclick="openModal()">Войти</button>
-    </nav>
-  </header>
-
-  <!-- ГЛАВНАЯ СТРАНИЦА -->
-  <section id="home" class="page active">
-    <div class="hero">
-      <h1>Преобрази свой Minecraft с <span>SightVisuals</span></h1>
-      <p>Плавные анимации, кастомные частицы, красивое небо и максимальный FPS без лагов на любых серверах.</p>
-      <button class="btn" onclick="openModal()">Скачать клиент / Купить</button>
-    </div>
-
-    <div class="grid">
-      <div class="card">
-        <h3>⚡ Высокий FPS</h3>
-        <p>Глубокая оптимизация рендера. Картинка становится сочнее, а кадры в секунду только растут.</p>
-      </div>
-      <div class="card">
-        <h3>🎨 Гибкая настройка</h3>
-        <p>Меняй цвета интерфейса, траектории, эффекты ударов и погоду прямо в удобном меню в игре.</p>
-      </div>
-      <div class="card">
-        <h3>🛡️ Безопасность</h3>
-        <p>Только визуальные улучшения — никаких запрещённых функций, полная совместимость с античитами.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- СТРАНИЦА ТЕХПОДДЕРЖКИ -->
-  <section id="support" class="page">
-    <div class="support-box">
-      <h2>Техническая поддержка</h2>
-      <p>Возникли проблемы с запуском, оплатой или настройкой конфига? Напиши нам!</p>
-      <form onsubmit="sendTicket(event)">
-        <input type="text" id="sup-nick" placeholder="Твой никнейм" required>
-        <select id="sup-topic">
-          <option>Проблема с запуском / краш</option>
-          <option>Вопрос по оплате / подписке</option>
-          <option>Сброс HWID</option>
-          <option>Другое</option>
-        </select>
-        <textarea rows="4" id="sup-msg" placeholder="Опиши проблему подробно..." required></textarea>
-        <button type="submit" class="btn" style="width: 100%;">Отправить обращение</button>
-      </form>
-      <div id="ticket-status" style="margin-top: 15px; color: var(--cyan); display: none;"></div>
-
-      <div class="socials">
-        <a href="#" class="btn btn-outline" style="flex:1; text-align:center;">Наш Discord</a>
-        <a href="#" class="btn btn-outline" style="flex:1; text-align:center;">Наш Telegram</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ОКНО ВХОДА И РЕГИСТРАЦИИ -->
-  <div class="modal" id="auth-modal">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal()">&times;</span>
-      <div class="tabs">
-        <div class="tab active" id="tab-login" onclick="switchAuth('login')">Вход</div>
-        <div class="tab" id="tab-reg" onclick="switchAuth('reg')">Регистрация</div>
-      </div>
-
-      <form id="auth-form" onsubmit="handleAuth(event)">
-        <input type="text" id="username" placeholder="Логин" required>
-        <input type="email" id="email" placeholder="Почта (для регистрации)" style="display: none;">
-        <input type="password" id="password" placeholder="Пароль" required>
-        <button type="submit" class="btn" style="width: 100%;" id="submit-auth">Войти в аккаунт</button>
-      </form>
-    </div>
+<div id="home" class="page active">
+  <div class="hero">
+    <div class="badge">🟢 Версия 2.0.4 • 1.16.5 – 1.21.4 • Бесплатно</div>
+    <h1>Лучшие визуалы для твоего Minecraft.</h1>
+    <p>Плавные анимации, кастомное небо, партиклы и высокий FPS — бесплатно для всех игроков.</p>
+    <button class="pill" style="padding:13px 28px; font-size:15px;" onclick="go('dl')">Скачать бесплатно →</button>
+    <button class="pill-dark" onclick="go('sup')">Техподдержка</button>
   </div>
+  <div class="gui">
+    <div class="gui-side">
+      <div style="font-weight:700; margin-bottom:14px;">✦ SightVisuals</div>
+      <div class="gui-tab active" onclick="tab('world',this)">🌍 Мир и Небо</div>
+      <div class="gui-tab" onclick="tab('vis',this)">✨ Визуалы</div>
+      <div class="gui-tab" onclick="tab('fps',this)">⚡ FPS Boost</div>
+    </div>
+    <div class="gui-body" id="guiList"></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>🎁 100% Бесплатно</h3><p>Никаких платных подписок и ключей. Скачивай и пользуйся сразу.</p></div>
+    <div class="card"><h3>🚀 Прирост FPS</h3><p>Оптимизация рендера убирает фризы при прогрузке чанков.</p></div>
+    <div class="card"><h3>🛡️ Безопасно</h3><p>Только визуальные функции — разрешено на любых серверах.</p></div>
+  </div>
+</div>
 
-  <footer>
-    &copy; 2026 SightVisuals. Все права защищены. Не связано с Mojang AB.
-  </footer>
+<div id="dl" class="page">
+  <div class="box">
+    <h2>Скачать SightVisuals</h2>
+    <p style="color:var(--muted); margin:10px 0 20px;">Выбери подходящий вариант установки:</p>
+    <div class="mod"><div><b>SightVisuals Launcher (Windows)</b><small>Автоустановка • 1.16.5 – 1.21.4</small></div><button class="pill" onclick="alert('Добавь сюда ссылку на свой файл!')">Скачать</button></div>
+    <div class="mod"><div><b>SightVisuals Mod (.jar Fabric)</b><small>Для папки mods • 1.21.4</small></div><button class="pill" onclick="alert('Добавь сюда ссылку на свой файл!')">Скачать</button></div>
+  </div>
+</div>
 
-  <script>
-    let isLogin = true;
+<div id="sup" class="page">
+  <div class="box">
+    <h2>Техническая поддержка</h2>
+    <p style="color:var(--muted); margin:10px 0 20px;">Опиши проблему или идею — мы поможем.</p>
+    <form onsubmit="event.preventDefault(); alert('Обращение отправлено!'); this.reset();">
+      <input type="text" placeholder="Твой никнейм" required>
+      <select><option>Помощь с запуском</option><option>Сообщить о баге</option><option>Предложить идею</option></select>
+      <textarea rows="4" placeholder="Сообщение..." required></textarea>
+      <button class="pill" style="width:100%; padding:12px;">Отправить</button>
+    </form>
+  </div>
+</div>
 
-    // Переключение страниц
-    function showPage(pageId) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
-      document.getElementById(pageId).classList.add('active');
-      document.getElementById('nav-' + pageId).classList.add('active');
-    }
+<div id="cab" class="page">
+  <div class="box">
+    <h2 id="userTitle">Личный кабинет</h2>
+    <p style="color:#4ade80; margin:10px 0 20px;">Статус: Бесплатный доступ навсегда</p>
+    <button class="pill" onclick="go('dl')">Перейти к скачиванию</button>
+    <button class="pill-dark" onclick="logout()">Выйти</button>
+  </div>
+</div>
 
-    // Модальное окно
-    function openModal() {
-      const savedUser = localStorage.getItem('sv_user');
-      if (savedUser) {
-        if (confirm('Выйти из аккаунта ' + savedUser + '?')) {
-          localStorage.removeItem('sv_user');
-          updateAuthUI();
-        }
-        return;
-      }
-      document.getElementById('auth-modal').classList.add('open');
-    }
-    function closeModal() { document.getElementById('auth-modal').classList.remove('open'); }
-
-    function switchAuth(mode) {
-      isLogin = (mode === 'login');
-      document.getElementById('tab-login').classList.toggle('active', isLogin);
-      document.getElementById('tab-reg').classList.toggle('active', !isLogin);
-      document.getElementById('email').style.display = isLogin ? 'none' : 'block';
-      document.getElementById('submit-auth').innerText = isLogin ? 'Войти в аккаунт' : 'Создать аккаунт';
-    }
-
-    function handleAuth(e) {
-      e.preventDefault();
-      const user = document.getElementById('username').value;
-      localStorage.setItem('sv_user', user);
-      updateAuthUI();
-      closeModal();
-    }
-
-    function updateAuthUI() {
-      const savedUser = localStorage.getItem('sv_user');
-      const btn = document.getElementById('auth-btn');
-      btn.innerText = savedUser ? '👤 ' + savedUser : 'Войти';
-    }
-
-    // Отправка тикета
-    function sendTicket(e) {
-      e.preventDefault();
-      const status = document.getElementById('ticket-status');
-      status.style.display = 'block';
-      status.innerText = '✅ Обращение отправлено! Мы ответим в ближайшее время.';
-      e.target.reset();
-    }
-
-    updateAuthUI();
-  </script>
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h3 style="margin-bottom:15px;">Вход / Регистрация</h3>
+    <form onsubmit="login(event)">
+      <input type="text" id="uInp" placeholder="Придумай или введи логин" required>
+      <input type="password" placeholder="Пароль" required>
+      <button class="pill" style="width:100%; padding:11px;">Продолжить</button>
+    </form>
+    <button class="pill-dark" style="width:100%; margin-top:8px; padding:9px;" onclick="document.getElementById('modal').classList.remove('open')">Закрыть</button>
+  </div>
+</div>
+<footer>© 2026 SightVisuals. Бесплатный визуальный клиент для Minecraft.</footer>
+<script>
+const mods = {
+  world: [
+    ['Время суток', 'Свой закат, ночь или день только на твоём экране', true],
+    ['Туман (Custom Fog)', 'Красивый атмосферный туман любого цвета', true],
+    ['FullBright', 'Светло в пещерах без факелов', true]
+  ],
+  vis: [
+    ['JumpCircles', 'Неоновые круги под ногами при прыжках', true],
+    ['Trails', 'Плавный светящийся шлейф за игроком', true],
+    ['HitParticles', 'Красивые искры и сердечки при ударах', false]
+  ],
+  fps: [
+    ['EntityCulling', 'Не отрисовывает мобов за стенами', true],
+    ['FastChunkLoad', 'Быстрая загрузка чанков без лагов', true]
+  ]
+};
+function tab(k, el) {
+  document.querySelectorAll('.gui-tab').forEach(x => x.classList.remove('active'));
+  if(el) el.classList.add('active');
+  document.getElementById('guiList').innerHTML = mods[k].map(m =>
+    '<div class="mod"><div><b>'+m[0]+'</b><small>'+m[1]+'</small></div><input type="checkbox" style="width:20px;height:20px" '+(m[2]?'checked':'')+'></div>'
+  ).join('');
+}
+tab('world');
+function go(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('n-'+id).classList.add('active');
+}
+function openAuth() {
+  if(localStorage.getItem('sv')) return go('cab');
+  document.getElementById('modal').classList.add('open');
+}
+function login(e) {
+  e.preventDefault();
+  localStorage.setItem('sv', document.getElementById('uInp').value);
+  document.getElementById('modal').classList.remove('open');
+  sync(); go('cab');
+}
+function logout() { localStorage.removeItem('sv'); sync(); go('home'); }
+function sync() {
+  const u = localStorage.getItem('sv');
+  document.getElementById('authBtn').innerText = u || 'Войти';
+  document.getElementById('n-cab').style.display = u ? 'inline' : 'none';
+  if(u) document.getElementById('userTitle').innerText = 'Привет, ' + u;
+}
+sync();
+</script>
 </body>
 </html>

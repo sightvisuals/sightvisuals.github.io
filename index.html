@@ -1,430 +1,244 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SightVisuals 1.21.11 — Liquid Glass Visuals</title>
-<style>
-:root {
-  --bg: #05080f;
-  --ice: #5ce1e6;
-  --ice-glow: rgba(92, 225, 230, 0.35);
-  --glass-bg: linear-gradient(145deg, rgba(255,255,255,0.09) 0%, rgba(140,210,235,0.03) 50%, rgba(255,255,255,0.01) 100%);
-  --glass-border: rgba(185, 240, 255, 0.22);
-  --muted: #8fa3b8;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
-body { background: radial-gradient(circle at 50% -10%, #0d2238 0%, #05080f 55%); color: #fff; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
-#snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
-.liquid { background: var(--glass-bg); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); border: 1px solid var(--glass-border); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 -1px 1px rgba(92, 225, 230, 0.12); }
-.banner { background: linear-gradient(90deg, rgba(14,116,144,0.85), rgba(6,182,212,0.85), rgba(14,116,144,0.85)); backdrop-filter: blur(12px); padding: 9px; text-align: center; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.18); position: relative; z-index: 60; }
-.banner button { background: #fff; color: #04121c; border: none; padding: 3px 13px; border-radius: 99px; font-weight: 700; margin-left: 10px; cursor: pointer; }
-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 7%; border-bottom: 1px solid rgba(185,240,255,0.12); background: rgba(5,8,15,0.65); backdrop-filter: blur(24px); position: sticky; top: 0; z-index: 50; }
-.logo { font-size: 19px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 10px; }
-.logo-mark { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #a5f3fc, #38bdf8); color: #04121c; display: grid; place-items: center; font-weight: 900; box-shadow: 0 0 16px var(--ice-glow); }
-nav { display: flex; gap: 24px; align-items: center; }
-nav a { color: var(--muted); cursor: pointer; font-size: 14px; font-weight: 500; transition: 0.2s; }
-nav a:hover, nav a.active { color: #fff; text-shadow: 0 0 12px rgba(255,255,255,0.4); }
-.head-right { display: flex; align-items: center; gap: 10px; }
-.lang-switch { display: flex; padding: 3px; border-radius: 99px; }
-.lang-btn { background: transparent; border: none; color: var(--muted); padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; cursor: pointer; }
-.lang-btn.active { background: var(--ice); color: #04121c; box-shadow: 0 0 12px var(--ice-glow); }
-.icon-btn { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #cbd5e1; text-decoration: none; transition: 0.2s; }
-.icon-btn:hover { transform: translateY(-2px); border-color: var(--ice); color: #fff; }
-.pill { background: linear-gradient(135deg, #ffffff, #cffafe); color: #04121c; border: none; padding: 9px 22px; border-radius: 99px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 20px rgba(92,225,230,0.25); }
-.pill:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(92,225,230,0.45); }
-.pill-glass { background: rgba(255,255,255,0.06); color: #fff; border: 1px solid var(--glass-border); padding: 11px 24px; border-radius: 99px; font-weight: 500; cursor: pointer; backdrop-filter: blur(14px); transition: 0.2s; }
-.pill-glass:hover { background: rgba(255,255,255,0.14); border-color: var(--ice); }
-.page { display: none; flex: 1; position: relative; z-index: 2; }
-.page.active { display: block; }
-.hero { text-align: center; max-width: 820px; margin: 55px auto 45px; padding: 0 20px; position: relative; }
-.badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 15px; border-radius: 99px; font-size: 12px; color: #cffafe; margin-bottom: 20px; }
-.dot { width: 7px; height: 7px; background: var(--ice); border-radius: 50%; box-shadow: 0 0 10px var(--ice); }
-.hero h1 { font-size: 54px; line-height: 1.08; margin-bottom: 18px; letter-spacing: -1.5px; font-weight: 800; background: linear-gradient(180deg, #fff 30%, #a5f3fc 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.hero p { color: var(--muted); font-size: 17px; margin-bottom: 28px; line-height: 1.55; }
-.gui-shell { max-width: 1080px; margin: 0 auto 85px; border-radius: 22px; overflow: hidden; }
-.gui-top { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-bottom: 1px solid rgba(185,240,255,0.14); background: rgba(4,8,16,0.65); flex-wrap: wrap; gap: 10px; }
-.gui-cats { display: flex; gap: 6px; flex-wrap: wrap; }
-.g-cat { padding: 7px 13px; border-radius: 10px; font-size: 13px; color: var(--muted); cursor: pointer; display: flex; align-items: center; gap: 6px; transition: 0.15s; border: 1px solid transparent; }
-.g-cat:hover { color: #fff; background: rgba(255,255,255,0.05); }
-.g-cat.active { background: rgba(92,225,230,0.16); color: #fff; border-color: rgba(92,225,230,0.4); font-weight: 600; }
-.g-cat b { font-size: 11px; background: rgba(255,255,255,0.1); padding: 1px 6px; border-radius: 6px; }
-.gui-body { display: grid; grid-template-columns: 220px 1fr; min-height: 460px; }
-.gui-preview { border-right: 1px solid rgba(185,240,255,0.12); padding: 24px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 60%, rgba(92,225,230,0.12), transparent 70%); }
-.mc-rings { width: 130px; height: 130px; border-radius: 50%; border: 2px solid var(--ice); box-shadow: 0 0 25px var(--ice-glow), inset 0 0 20px var(--ice-glow); display: grid; place-items: center; animation: pulseRing 3s infinite ease-in-out; }
-@keyframes pulseRing { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
-.gui-cards { padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 13px; align-content: start; max-height: 620px; overflow-y: auto; }
-.m-card { background: rgba(9, 14, 24, 0.72); border: 1px solid rgba(185,240,255,0.14); border-radius: 14px; padding: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.14); }
-.m-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 700; font-size: 13.5px; }
-.m-desc { font-size: 11.5px; color: var(--muted); line-height: 1.4; margin-bottom: 10px; }
-.m-chips { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
-.chip { font-size: 10.5px; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.06); color: #cbd5e1; cursor: pointer; }
-.chip.on { background: var(--ice); color: #04121c; font-weight: 700; }
-.m-dots { display: flex; gap: 5px; margin-top: 6px; }
-.cdot { width: 13px; height: 13px; border-radius: 50%; cursor: pointer; border: 1px solid rgba(255,255,255,0.4); }
-.sw { position: relative; width: 36px; height: 20px; display: inline-block; cursor: pointer; flex-shrink: 0; }
-.sw input { opacity: 0; width: 0; height: 0; }
-.sl { position: absolute; inset: 0; background: #1e293b; border-radius: 99px; transition: 0.2s; }
-.sl:before { content: ''; position: absolute; width: 14px; height: 14px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
-input:checked + .sl { background: var(--ice); box-shadow: 0 0 12px var(--ice-glow); }
-input:checked + .sl:before { transform: translateX(16px); background: #04121c; }
-.faq-wrap { max-width: 800px; margin: 0 auto 85px; padding: 0 20px; }
-.sec-title { text-align: center; font-size: 32px; font-weight: 800; margin-bottom: 30px; }
-.faq-item { border-radius: 15px; margin-bottom: 12px; cursor: pointer; }
-.faq-q { padding: 18px 22px; font-weight: 600; font-size: 15px; display: flex; justify-content: space-between; }
-.faq-a { padding: 0 22px 18px; color: var(--muted); font-size: 14px; line-height: 1.55; display: none; }
-.faq-item.open .faq-a { display: block; }
-.cta-wrap { max-width: 980px; margin: 0 auto 85px; padding: 0 20px; }
-.cta-banner { border-radius: 24px; padding: 58px 28px; text-align: center; background: radial-gradient(circle at 50% 0%, #0ea5e9 0%, #0369a1 40%, #08182e 90%); border: 1px solid rgba(165,243,252,0.35); box-shadow: 0 25px 70px rgba(14,165,233,0.28), inset 0 1px 0 rgba(255,255,255,0.4); }
-.cta-banner h2 { font-size: 38px; font-weight: 800; margin: 10px 0 14px; }
-.cta-checks { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 22px; font-size: 12px; color: #cffafe; }
-.box { max-width: 650px; margin: 50px auto 80px; padding: 34px; border-radius: 22px; }
-input, textarea, select { width: 100%; padding: 12px 14px; margin-bottom: 12px; border-radius: 10px; border: 1px solid rgba(185,240,255,0.18); background: rgba(5,8,15,0.75); color: #fff; font-size: 14px; }
-.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(12px); justify-content: center; align-items: center; z-index: 100; }
-.modal.open { display: flex; }
-.modal-box { padding: 30px; border-radius: 20px; width: 90%; max-width: 380px; }
-footer { border-top: 1px solid rgba(185,240,255,0.12); background: #03050a; padding: 55px 8% 40px; position: relative; z-index: 2; }
-.foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 36px; max-width: 1100px; margin: 0 auto; }
-.foot-col h4 { font-size: 13px; margin-bottom: 14px; color: #fff; }
-.foot-col a { display: block; color: var(--muted); font-size: 13px; margin-bottom: 9px; cursor: pointer; text-decoration: none; }
-.foot-col a:hover { color: var(--ice); }
-@media (max-width: 820px) { .gui-body, .foot-grid { grid-template-columns: 1fr; } nav { display: none; } .hero h1 { font-size: 36px; } }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SightVisuals — Визуалы нового поколения для Minecraft 1.21.11</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="snow"></canvas>
+  <canvas id="bg-canvas"></canvas>
 
-<div class="banner"><span id="bannerTxt" data-ru="❄️ SightVisuals 1.21.11 — ледяной Liquid Glass интерфейс и 72 функции бесплатно" data-en="❄️ SightVisuals 1.21.11 — icy Liquid Glass UI & 72 features for free">❄️ SightVisuals 1.21.11 — ледяной Liquid Glass интерфейс и 72 функции бесплатно</span> <button onclick="go('dl')" data-ru="Скачать →" data-en="Download →">Скачать →</button></div>
+  <div class="top-bar">
+    <span id="topBannerText" data-ru="SightVisuals 1.21.11 — Liquid Glass интерфейс и 69 визуальных модулей бесплатно" data-en="SightVisuals 1.21.11 — Liquid Glass UI & 69 visual modules free">SightVisuals 1.21.11 — Liquid Glass интерфейс и 69 визуальных модулей бесплатно</span>
+    <button class="top-bar-btn" onclick="navTo('download')" data-ru="Скачать →" data-en="Download →">Скачать →</button>
+  </div>
 
-<header>
-  <div class="logo" onclick="go('home')"><div class="logo-mark">S</div><span>SightVisuals</span></div>
-  <nav>
-    <a onclick="go('home')" id="n-home" class="active" data-ru="Главная" data-en="Home">Главная</a>
-    <a onclick="go('dl')" id="n-dl" data-ru="Скачать" data-en="Download">Скачать</a>
-    <a onclick="go('sup')" id="n-sup" data-ru="Техподдержка" data-en="Support">Техподдержка</a>
-    <a onclick="go('cab')" id="n-cab" style="display:none" data-ru="Кабинет" data-en="Account">Кабинет</a>
-    <a onclick="go('adm')" id="n-adm" style="display:none; color:var(--ice);" data-ru="Админка" data-en="Admin">Админка</a>
-  </nav>
-  <div class="head-right">
-    <div class="lang-switch liquid">
-      <button class="lang-btn active" id="l-ru" onclick="setLang('ru')">RU</button>
-      <button class="lang-btn" id="l-en" onclick="setLang('en')">EN</button>
+  <header>
+    <div class="brand" onclick="navTo('home')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.4"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+      <span>SightVisuals</span>
     </div>
-    <a href="#" class="icon-btn liquid" title="Discord"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg></a>
-    <a href="#" class="icon-btn liquid" title="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
-    <button class="pill" id="authBtn" onclick="openAuth()">Войти</button>
-  </div>
-</header>
-
-<div id="home" class="page active">
-  <div class="hero">
-    <div class="badge liquid"><span class="dot"></span> <span data-ru="Minecraft 1.21.11 • Шейдеры рук, Остров и все 72 модуля" data-en="Minecraft 1.21.11 • Hand Shaders, Dynamic Island & all 72 Modules">Minecraft 1.21.11 • Шейдеры рук, Остров и все 72 модуля</span></div>
-    <h1 data-ru="Лучшие визуалы для твоего Minecraft." data-en="The best visuals for your Minecraft.">Лучшие визуалы для твоего Minecraft.</h1>
-    <p data-ru="Стеклянный интерфейс «Ртуть», шейдеры рук, анимации убийств и буст FPS на версии 1.21.11 — полностью бесплатно." data-en="Liquid Glass UI, hand shaders, kill effects and FPS boost for 1.21.11 — completely free forever.">Стеклянный интерфейс «Ртуть», шейдеры рук, анимации убийств и буст FPS на версии 1.21.11 — полностью бесплатно.</p>
-    <button class="pill" style="padding:13px 28px; font-size:15px;" onclick="go('dl')" data-ru="Скачать бесплатно →" data-en="Download Free →">Скачать бесплатно →</button>
-    <button class="pill-glass" onclick="go('sup')" data-ru="Техподдержка" data-en="Support">Техподдержка</button>
-  </div>
-
-  <div class="gui-shell liquid">
-    <div class="gui-top">
-      <div class="gui-cats">
-        <div class="g-cat active" onclick="renderCat('hud',this)">📊 HUD <b>15</b></div>
-        <div class="g-cat" onclick="renderCat('world',this)">🌐 Мир <b>19</b></div>
-        <div class="g-cat" onclick="renderCat('combat',this)">⚔️ Бой <b>13</b></div>
-        <div class="g-cat" onclick="renderCat('player',this)">👤 Игрок <b>11</b></div>
-        <div class="g-cat" onclick="renderCat('ui',this)">🖥️ Интерфейс <b>11</b></div>
+    <nav>
+      <a onclick="navTo('home')" id="link-home" class="active" data-ru="Главная" data-en="Home">Главная</a>
+      <a onclick="navTo('download')" id="link-download" data-ru="Скачать" data-en="Download">Скачать</a>
+      <a onclick="navTo('support')" id="link-support" data-ru="Поддержка" data-en="Support">Поддержка</a>
+      <a onclick="navTo('cabinet')" id="link-cabinet" style="display:none" data-ru="Кабинет" data-en="Dashboard">Кабинет</a>
+      <a onclick="navTo('admin')" id="link-admin" style="display:none; color:#38bdf8;" data-ru="Админ-панель" data-en="Admin Panel">Админ-панель</a>
+    </nav>
+    <div class="head-tools">
+      <div class="lang-box">
+        <button class="lang-opt active" id="lang-ru" onclick="switchLang('ru')">RU</button>
+        <button class="lang-opt" id="lang-en" onclick="switchLang('en')">EN</button>
       </div>
-      <div style="font-size:12px; color:#a5f3fc;">Minecraft 1.21.11 • 0.48 ms</div>
+      <a href="https://discord.com" target="_blank" class="soc-link" title="Discord">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+      </a>
+      <a href="https://t.me" target="_blank" class="soc-link" title="Telegram">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      </a>
+      <button class="btn-white" id="headerAuthBtn" onclick="openAuthModal()" data-ru="Войти" data-en="Sign In">Войти</button>
     </div>
-    <div class="gui-body">
-      <div class="gui-preview">
-        <div class="mc-rings">
-          <div style="text-align:center;">
-            <div style="font-size:32px;">🧊</div>
-            <div style="font-size:11px; color:#a5f3fc; margin-top:4px;" id="prevStyle">Аура: Орбиты</div>
+  </header>
+
+  <main id="home" class="view active">
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="pill-status"><span class="pulse-dot"></span><span data-ru="Актуальная версия 1.21.11 • Полностью бесплатно" data-en="Latest release 1.21.11 • Completely free">Актуальная версия 1.21.11 • Полностью бесплатно</span></div>
+      <h1 data-ru="Лучшие визуалы для твоего Minecraft." data-en="The best visuals for your Minecraft.">Лучшие визуалы для твоего Minecraft.</h1>
+      <p data-ru="Красивые визуалы, высокий FPS и игровые помощники для версии 1.21.11 — для тех, кто хочет побеждать." data-en="Sleek visuals, high FPS and in-game HUD helpers for 1.21.11 — built for players who want to win.">Красивые визуалы, высокий FPS и игровые помощники для версии 1.21.11 — для тех, кто хочет побеждать.</p>
+      <div class="hero-actions">
+        <button class="btn-white btn-lg" onclick="navTo('download')" data-ru="Скачать бесплатно →" data-en="Download Free →">Скачать бесплатно →</button>
+        <button class="btn-dark" onclick="navTo('support')" data-ru="Техподдержка" data-en="Support">Техподдержка</button>
+      </div>
+    </section>
+
+    <section class="gui-container">
+      <div class="gui-frame">
+        <div class="gui-left">
+          <div class="gui-logo">SightVisuals 1.21.11</div>
+          <input type="text" class="gui-search" id="modSearch" placeholder="Поиск модуля..." oninput="filterMods()">
+          <div class="gui-section-lbl">Категории</div>
+          <div class="gui-nav-btn active" onclick="selectCategory('hud',this)">HUD <span>15</span></div>
+          <div class="gui-nav-btn" onclick="selectCategory('world',this)">Мир <span>19</span></div>
+          <div class="gui-nav-btn" onclick="selectCategory('combat',this)">Бой <span>13</span></div>
+          <div class="gui-nav-btn" onclick="selectCategory('player',this)">Игрок <span>11</span></div>
+          <div class="gui-nav-btn" onclick="selectCategory('ui',this)">Интерфейс <span>11</span></div>
+        </div>
+        <div class="gui-right">
+          <div class="gui-header">
+            <div>Визуалы / <b id="catBreadcrumb">HUD</b></div>
+            <div>Minecraft 1.21.11 • 0.48 ms</div>
+          </div>
+          <div class="gui-content" id="modulesContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2 data-ru="Косметика и шейдеры" data-en="Cosmetics & Shaders">Косметика и шейдеры</h2>
+        <p data-ru="Настраивай внешний вид персонажа и предметов без потери FPS" data-en="Customize your character and items without losing FPS">Настраивай внешний вид персонажа и предметов без потери FPS</p>
+      </div>
+      <div class="cosmetic-grid">
+        <div class="cos-card glass"><div class="cos-preview">Ртуть / Хром / Перелив</div><h4>Шейдеры рук</h4><p>Хром, Неон, Перелив, Галактика, Золото и Код на предметах от первого лица.</p></div>
+        <div class="cos-card glass"><div class="cos-preview">Орбиты / Клинки / Планеты</div><h4>Аура вокруг игрока</h4><p>Орбиты, огоньки, спираль, разряды молний и вращающиеся планеты.</p></div>
+        <div class="cos-card glass"><div class="cos-preview">Вертолёт / Чёрная дыра</div><h4>Эффекты убийств</h4><p>Катсцены на месте победы: вертолёт, дрон-камикадзе, НЛО или молния.</p></div>
+        <div class="cos-card glass"><div class="cos-preview">Капля «Ртути» HUD</div><h4>Остров уведомлений</h4><p>Капсула сверху с музыкой Windows, таймерами трапки и статусом модулей.</p></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head"><h2 data-ru="Частые вопросы" data-en="FAQ">Частые вопросы</h2></div>
+      <div class="faq-box">
+        <div class="faq-row glass" onclick="this.classList.toggle('open')"><div class="faq-q"><span>SightVisuals действительно бесплатный?</span><span>+</span></div><div class="faq-a">Да, весь функционал клиента, косметика, шейдеры рук и обновления для 1.21.11 доступны бесплатно навсегда.</div></div>
+        <div class="faq-row glass" onclick="this.classList.toggle('open')"><div class="faq-q"><span>Как установить клиент на Minecraft 1.21.11?</span><span>+</span></div><div class="faq-a">Скачай автоматический лаунчер или .jar файл для Fabric 1.21.11 во вкладке «Скачать».</div></div>
+        <div class="faq-row glass" onclick="this.classList.toggle('open')"><div class="faq-q"><span>Разрешён ли SightVisuals на серверах?</span><span>+</span></div><div class="faq-a">Клиент содержит только визуальные улучшения и HUD-таймеры, разрешённые на популярных серверах.</div></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="cta-card">
+        <div class="cta-sub">Бесплатно навсегда. Без подписок и ключей.</div>
+        <h2>Прокачай свой Minecraft</h2>
+        <p>Скачай SightVisuals для 1.21.11 и получи высокий FPS, множество функций, косметику и помощников для популярных серверов.</p>
+        <button class="btn-white btn-lg" onclick="navTo('download')">Скачать бесплатно</button>
+        <div class="cta-perks"><span>✓ Бесплатная версия навсегда</span><span>✓ Топ-фичи без доната</span><span>✓ Поддержка 24/7</span></div>
+      </div>
+    </section>
+  </main>
+
+  <section id="download" class="view">
+    <div class="panel-box glass">
+      <h2>Скачать SightVisuals 1.21.11</h2>
+      <p class="sub-txt">Выбери подходящую сборку для запуска на версии 1.21.11:</p>
+      <div class="mod-box dl-row"><div><b>SightVisuals Launcher (Windows x64)</b><div class="mod-txt">Автоустановка • 1.21.11 • Free</div></div><button class="btn-white" onclick="triggerDownload('exe')">Скачать</button></div>
+      <div class="mod-box dl-row"><div><b>SightVisuals Mod (.jar Fabric 1.21.11)</b><div class="mod-txt">Для папки mods • Free</div></div><button class="btn-white" onclick="triggerDownload('jar')">Скачать</button></div>
+    </div>
+  </section>
+  <section id="support" class="view">
+    <div class="panel-box glass">
+      <h2>Техническая поддержка</h2>
+      <p class="sub-txt">Опиши проблему — тикет сразу попадёт в панель администраторов.</p>
+      <form onsubmit="createTicket(event)">
+        <input type="text" id="supNick" placeholder="Твой никнейм в игре или Discord" required>
+        <select id="supTopic">
+          <option>Помощь с установкой 1.21.11</option>
+          <option>Сообщить об ошибке</option>
+          <option>Предложить новый визуал</option>
+        </select>
+        <textarea rows="4" id="supText" placeholder="Подробно опиши свой вопрос..." required></textarea>
+        <button class="btn-white full-w">Отправить обращение</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="cabinet" class="view">
+    <div class="panel-box glass">
+      <div class="cab-head">
+        <div>
+          <h2 id="cabUser">Профиль</h2>
+          <span id="cabRole" class="role-badge r-user">Пользователь</span>
+        </div>
+        <button class="btn-dark" onclick="logout()">Выйти</button>
+      </div>
+      <p class="sub-txt">Доступ к сборке SightVisuals 1.21.11 активен навсегда.</p>
+      <button class="btn-white" onclick="navTo('download')">Перейти к загрузке клиента</button>
+    </div>
+  </section>
+
+  <section id="admin" class="view">
+    <div class="adm-wrap">
+      <div class="adm-grid">
+        <div class="adm-menu glass">
+          <div class="adm-title">Панель управления</div>
+          <div class="adm-tab active" onclick="switchAdmTab('stats',this)">Аналитика</div>
+          <div class="adm-tab" onclick="switchAdmTab('users',this)">Пользователи и права</div>
+          <div class="adm-tab" onclick="switchAdmTab('site',this)">Настройки сайта</div>
+          <div class="adm-tab" onclick="switchAdmTab('tickets',this)">Тикеты поддержки</div>
+          <div class="adm-tab" onclick="switchAdmTab('logs',this)">Журнал действий</div>
+          <div class="adm-sep"><div class="adm-tab danger-txt" onclick="logout()">Выйти</div></div>
+        </div>
+        <div>
+          <div id="pane-stats" class="adm-pane glass active">
+            <h3>Сводка проекта</h3>
+            <div class="stat-cards">
+              <div class="s-card"><span>Всего пользователей</span><h3 id="stTotalUsers">0</h3></div>
+              <div class="s-card"><span>Администраторов</span><h3 id="stAdmins">1</h3></div>
+              <div class="s-card"><span>Активных тикетов</span><h3 id="stTickets">0</h3></div>
+              <div class="s-card"><span>Версия клиента</span><h3>1.21.11</h3></div>
+            </div>
+          </div>
+
+          <div id="pane-users" class="adm-pane glass">
+            <div class="users-top">
+              <h3>Управление пользователями</h3>
+              <div class="add-adm-row">
+                <input type="text" id="newAdmLogin" placeholder="Логин">
+                <input type="text" id="newAdmPass" placeholder="Пароль">
+                <button class="btn-white" onclick="addNewAdmin()">+ Админ</button>
+              </div>
+            </div>
+            <div class="tbl-scroll">
+              <table>
+                <thead><tr><th>Логин</th><th>Роль</th><th>Дата</th><th>Управление</th></tr></thead>
+                <tbody id="usersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="pane-site" class="adm-pane glass">
+            <h3>Конфигурация сайта</h3>
+            <label class="fld-lbl">Текст верхнего баннера</label>
+            <input type="text" id="cfgBanner">
+            <label class="fld-lbl">Прямая ссылка на Launcher (.exe)</label>
+            <input type="text" id="cfgExe" placeholder="https://...">
+            <label class="fld-lbl">Прямая ссылка на Fabric Mod (.jar)</label>
+            <input type="text" id="cfgJar" placeholder="https://...">
+            <button class="btn-white" onclick="saveSiteConfig()">Сохранить конфигурацию</button>
+          </div>
+
+          <div id="pane-tickets" class="adm-pane glass">
+            <h3>Обращения пользователей</h3>
+            <div id="admTicketsList" class="muted-txt">Обращений пока нет.</div>
+          </div>
+
+          <div id="pane-logs" class="adm-pane glass">
+            <h3>Журнал безопасности</h3>
+            <div id="admLogsList" class="logs-box"></div>
           </div>
         </div>
-        <div style="font-size:12px; color:var(--muted); margin-top:16px; text-align:center;">Кликай по карточкам и режимам справа</div>
       </div>
-      <div class="gui-cards" id="guiGrid"></div>
+    </div>
+  </section>
+
+  <div class="modal" id="authModal">
+    <div class="modal-card glass">
+      <div class="auth-switch">
+        <div class="auth-sw-btn active" id="tabLogin" onclick="setAuthTab('login')">Вход</div>
+        <div class="auth-sw-btn" id="tabReg" onclick="setAuthTab('reg')">Регистрация</div>
+      </div>
+      <form onsubmit="processAuth(event)">
+        <input type="text" id="authLogin" placeholder="Логин" required>
+        <input type="password" id="authPass" placeholder="Пароль" required>
+        <button class="btn-white full-w" id="authSubmitBtn">Войти</button>
+      </form>
+      <button class="btn-dark full-w mt-8" onclick="closeAuthModal()">Отмена</button>
     </div>
   </div>
 
-  <div class="faq-wrap">
-    <h2 class="sec-title" data-ru="Частые вопросы (FAQ)" data-en="Frequently Asked Questions">Частые вопросы (FAQ)</h2>
-    <div class="faq-item liquid" onclick="this.classList.toggle('open')"><div class="faq-q"><span data-ru="SightVisuals 1.21.11 полностью бесплатный?" data-en="Is SightVisuals 1.21.11 completely free?">SightVisuals 1.21.11 полностью бесплатный?</span><span>+</span></div><div class="faq-a" data-ru="Да! Все шейдеры рук (Хром, Неон, Перелив, Код), Остров HUD и эффекты убийств доступны бесплатно без ключей." data-en="Yes! All hand shaders (Chrome, Neon, Iridescent, Matrix), Dynamic Island HUD and kill effects are 100% free.">Да! Все шейдеры рук (Хром, Неон, Перелив, Код), Остров HUD и эффекты убийств доступны бесплатно без ключей.</div></div>
-    <div class="faq-item liquid" onclick="this.classList.toggle('open')"><div class="faq-q"><span data-ru="Какие функции есть в клиенте?" data-en="What features are included?">Какие функции есть в клиенте?</span><span>+</span></div><div class="faq-a" data-ru="Остров (капля как Dynamic Island), Шейдеры рук и контура блоков, Эффекты убийств (Вертолёт, Чёрная дыра, НЛО), Таймер трапки и динамита, Свап элитр и тотема." data-en="Dynamic Island HUD, Hand & Block Shaders, Kill Effects (Helicopter, Black Hole, UFO), Trap & TNT Timers, Elytra & Totem Auto-Swap.">Остров (капля как Dynamic Island), Шейдеры рук и контура блоков, Эффекты убийств (Вертолёт, Чёрная дыра, НЛО), Таймер трапки и динамита, Свап элитр и тотема.</div></div>
-    <div class="faq-item liquid" onclick="this.classList.toggle('open')"><div class="faq-q"><span data-ru="Разрешён ли клиент на серверах?" data-en="Is it allowed on servers?">Разрешён ли клиент на серверах?</span><span>+</span></div><div class="faq-a" data-ru="Да, клиент содержит только визуальные улучшения, таймеры и оптимизацию FPS для 1.21.11." data-en="Yes, it only contains visual enhancements, HUD timers and FPS optimizations for 1.21.11.">Да, клиент содержит только визуальные улучшения, таймеры и оптимизацию FPS для 1.21.11.</div></div>
-  </div>
-
-  <div class="cta-wrap">
-    <div class="cta-banner">
-      <div style="font-size:12px; color:#cffafe;" data-ru="Бесплатно навсегда. Без подписок и ключей." data-en="Free forever. No subscriptions or keys.">Бесплатно навсегда. Без подписок и ключей.</div>
-      <h2 data-ru="Прокачай свой Minecraft 1.21.11" data-en="Upgrade your Minecraft 1.21.11">Прокачай свой Minecraft 1.21.11</h2>
-      <p style="color:#e0f2fe; max-width:540px; margin:0 auto 24px; font-size:15px;" data-ru="Скачай SightVisuals и получи Liquid Glass интерфейс, шейдеры рук, остров уведомлений и высокий FPS." data-en="Download SightVisuals and get Liquid Glass UI, hand shaders, notification island and high FPS.">Скачай SightVisuals и получи Liquid Glass интерфейс, шейдеры рук, остров уведомлений и высокий FPS.</p>
-      <button class="pill" style="padding:13px 28px;" onclick="go('dl')" data-ru="Скачать бесплатно" data-en="Download Free">Скачать бесплатно</button>
-      <div class="cta-checks"><span>✓ 100% Free 1.21.11</span><span>✓ Liquid Glass UI</span><span>✓ Поддержка 24/7</span></div>
+  <footer>
+    <div class="foot-cols">
+      <div>
+        <div class="foot-h">Лучшие визуалы<br>для твоего Minecraft.</div>
+        <div class="foot-sub">Версия: <b>1.21.11</b> • Доступ: <b class="ice-txt">Бесплатно</b></div>
+      </div>
+      <div class="foot-col"><h4>Продукт</h4><a onclick="navTo('home')">Главная</a><a onclick="navTo('download')">Скачать</a><a onclick="navTo('support')">Поддержка</a></div>
+      <div class="foot-col"><h4>Возможности</h4><a onclick="navTo('home')">Косметика</a><a onclick="navTo('home')">HUD и Остров</a><a onclick="navTo('home')">Шейдеры рук</a></div>
+      <div class="foot-col"><h4>Соцсети</h4><a href="https://discord.com" target="_blank">Discord</a><a href="https://t.me" target="_blank">Telegram</a></div>
     </div>
-  </div>
-</div>
-<div id="dl" class="page">
-  <div class="box liquid">
-    <h2 data-ru="Скачать SightVisuals 1.21.11" data-en="Download SightVisuals 1.21.11">Скачать SightVisuals 1.21.11</h2>
-    <p style="color:var(--muted); margin:10px 0 22px;" data-ru="Актуальная сборка со всеми модулями:" data-en="Latest build with all modules:">Актуальная сборка со всеми модулями:</p>
-    <div class="m-card" style="display:flex; justify-content:space-between; align-items:center;"><div><b>SightVisuals Launcher (Windows)</b><div class="m-desc" style="margin:3px 0 0;">Автоустановка • Minecraft 1.21.11 • Free</div></div><button class="pill" onclick="dlFile()">Скачать</button></div>
-    <div class="m-card" style="display:flex; justify-content:space-between; align-items:center;"><div><b>SightVisuals Fabric 1.21.11 (.jar)</b><div class="m-desc" style="margin:3px 0 0;">Для папки mods • Free</div></div><button class="pill" onclick="dlFile()">Скачать</button></div>
-  </div>
-</div>
+  </footer>
 
-<div id="sup" class="page">
-  <div class="box liquid">
-    <h2 data-ru="Техническая поддержка" data-en="Technical Support">Техническая поддержка</h2>
-    <p style="color:var(--muted); margin:10px 0 20px;" data-ru="Напиши нам — обращение сразу появится в админ-панели." data-en="Send a ticket — it will appear in the admin panel.">Напиши нам — обращение сразу появится в админ-панели.</p>
-    <form onsubmit="sendTicket(event)">
-      <input type="text" id="tNick" placeholder="Никнейм / Discord" required>
-      <textarea rows="4" id="tMsg" placeholder="Опиши вопрос..." required></textarea>
-      <button class="pill" style="width:100%; padding:12px;">Отправить тикет</button>
-    </form>
-  </div>
-</div>
-
-<div id="cab" class="page">
-  <div class="box liquid">
-    <h2 id="userTitle">Кабинет</h2>
-    <p style="color:var(--ice); margin:10px 0 20px;">Статус: Бесплатный доступ навсегда (1.21.11)</p>
-    <button class="pill" onclick="go('dl')">Скачать клиент</button>
-    <button class="pill-glass" onclick="logout()">Выйти</button>
-  </div>
-</div>
-
-<div id="adm" class="page">
-  <div class="box liquid" style="max-width:760px;">
-    <h2 style="color:var(--ice);">🛡️ Админ-панель SightVisuals</h2>
-    <p style="color:var(--muted); margin:8px 0 20px;">Управление сайтом, ссылкой на скачивание и тикетами поддержки:</p>
-    <label style="font-size:12px; color:#a5f3fc;">Текст верхнего баннера:</label>
-    <input type="text" id="admBanner" value="❄️ SightVisuals 1.21.11 — ледяной Liquid Glass интерфейс и 72 функции бесплатно">
-    <label style="font-size:12px; color:#a5f3fc;">Прямая ссылка на скачивание клиента (.exe / .jar):</label>
-    <input type="text" id="admLink" placeholder="https://...">
-    <button class="pill" onclick="saveAdm()">Сохранить настройки</button>
-    <h3 style="margin:26px 0 12px; font-size:16px;">Тикеты от игроков:</h3>
-    <div id="admTickets" style="font-size:13px; color:var(--muted);">Пока новых обращений нет.</div>
-  </div>
-</div>
-
-<div class="modal" id="modal">
-  <div class="modal-box liquid">
-    <h3 style="margin-bottom:8px;">Вход / Регистрация</h3>
-    <p style="font-size:12px; color:var(--muted); margin-bottom:14px;">Подсказка: введи логин <b>admin</b>, чтобы открыть Админ-панель</p>
-    <form onsubmit="login(event)">
-      <input type="text" id="uInp" placeholder="Логин (например: admin)" required>
-      <input type="password" placeholder="Пароль" required>
-      <button class="pill" style="width:100%; padding:11px;">Войти</button>
-    </form>
-    <button class="pill-glass" style="width:100%; margin-top:8px; padding:9px;" onclick="document.getElementById('modal').classList.remove('open')">Закрыть</button>
-  </div>
-</div>
-
-<footer>
-  <div class="foot-grid">
-    <div><h3 style="font-size:22px; margin-bottom:10px;">SightVisuals 1.21.11</h3><p style="color:var(--muted); font-size:13px;">Liquid Glass визуалы для Minecraft. 100% Free.</p></div>
-    <div class="foot-col"><h4>Продукт</h4><a onclick="go('home')">Главная</a><a onclick="go('dl')">Скачать 1.21.11</a><a onclick="go('sup')">Поддержка</a></div>
-    <div class="foot-col"><h4>Модули</h4><a onclick="go('home')">Остров HUD</a><a onclick="go('home')">Шейдеры рук</a><a onclick="go('home')">Эффекты убийств</a></div>
-    <div class="foot-col"><h4>Соцсети</h4><a href="#">Discord</a><a href="#">Telegram</a></div>
-  </div>
-</footer>
-<script>
-const c = document.getElementById('snow'), x = c.getContext('2d');
-let f = [];
-function rs() {
-  c.width = innerWidth; c.height = innerHeight;
-  f = Array.from({length: 80}, () => ({x: Math.random()*c.width, y: Math.random()*c.height, r: Math.random()*2.2+0.8, s: Math.random()*0.9+0.4, d: Math.random()*0.5-0.25}));
-}
-function dr() {
-  x.clearRect(0, 0, c.width, c.height);
-  x.fillStyle = 'rgba(207, 250, 254, 0.7)';
-  f.forEach(p => {
-    p.y += p.s; p.x += p.d;
-    if (p.y > c.height) { p.y = -5; p.x = Math.random()*c.width; }
-    x.beginPath(); x.arc(p.x, p.y, p.r, 0, Math.PI*2); x.fill();
-  });
-  requestAnimationFrame(dr);
-}
-addEventListener('resize', rs); rs(); dr();
-
-const db = {
-  hud: [
-    {t:'Остров (Dynamic Island)', d:'Капля «Ртути» сверху: водяной знак, музыка Windows, уведомления о функциях', chips:['Только остров','Остров и знак','Ртуть','Чернила'], on:true},
-    {t:'Шторка', d:'Быстрые действия на острове: J или клик в чате — яркость, громкость, плеер, таймеры', chips:['Клавиша J','Плеер','Таймеры'], on:true},
-    {t:'Водяной знак', d:'Капсула вверху экрана: логотип, ник, FPS, пинг и время', chips:['Классик','Сегменты'], on:true},
-    {t:'Цель (TargetHUD)', d:'Карточка того, с кем дерёшься: лицо, здоровье, броня и расстояние', chips:['Всех','Игроков','Числа HP'], on:true},
-    {t:'Броня', d:'Надетая броня и предметы в руках с кольцами прочности', chips:['Слева','Справа','Проценты'], on:true},
-    {t:'Эффекты', d:'Активные эффекты с кольцом оставшегося времени и скрытием ванильных иконок', chips:['Кольцо времени','Скрыть ваниль'], on:true},
-    {t:'Напоминание об эффектах', d:'Плашка под прицелом для эффектов, которые скоро закончатся', chips:['Только баффы','Пульсация'], on:true},
-    {t:'Бинды', d:'Функции на клавишах и включены ли они прямо сейчас', chips:['Клавиши','Включённые'], on:true},
-    {t:'Уведомление о броне', d:'Стеклянная карточка с бронёй, у которой прочность упала ниже порога', chips:['Порог прочности','Значки'], on:true},
-    {t:'Ближайшие игроки', d:'Игроки рядом: лицо, ник, расстояние и стрелка направления', chips:['Карточка','Минимал','Лица'], on:true},
-    {t:'Таймер трапки', d:'Отсчитывает поставленную трапку, когда незеритовая тяпка уходит из инвентаря', chips:['Фитиль','Полоса фитиля'], on:true},
-    {t:'Таймер динамита', d:'Заряженный динамит рядом с живым отсчётом фитиля и радиусом', chips:['Радиус','Полоса фитиля'], on:true},
-    {t:'Перезарядка', d:'Тотемы, жемчуг, яблоки, пузырьки, ракеты, стрелы и заряды ветра с кольцом', chips:['Тотемы','Жемчуг','Заряды ветра'], on:true},
-    {t:'Клавиатура', d:'Твои клавиши движения, пробел и кнопки мыши с кликами в секунду (CPS)', chips:['Стекло','Неон','График кликов'], on:true},
-    {t:'Координаты', d:'X Y Z ровными цифрами, стороны света, градусы, биом, чанк и координаты Незера', chips:['Строка','Блок','Минимал'], on:true}
-  ],
-  world: [
-    {t:'Атмосфера', d:'Цвет неба, тумана и света: «Лёд», «Рассвет», «Закат», «Неон»', chips:['Лёд','Рассвет','Закат','Неон'], on:true},
-    {t:'Время суток', d:'Своё время для неба и света, на сервер не влияет', chips:['Своё','Как в жизни'], on:true},
-    {t:'Яркость', d:'Видно в темноте: «Тьму» и «Слепоту» не перекрывает', chips:['Умная','Гамма','Ночное зрение'], on:true},
-    {t:'Контур блока', d:'Блок под прицелом — свет своего шейдера по рёбрам или уголкам с бликом', chips:['Рамка','Уголки','Перелив','Неон'], on:true},
-    {t:'Видеть невидимых', d:'Показывает невидимых игроков и мобов и рисует над каждым мягкое гало акцента', chips:['Игроки','Мобы','Метка-гало'], on:true},
-    {t:'Хитбоксы', d:'Градиентная оболочка вокруг игроков, мобов и животных с цветом по здоровью', chips:['Игроки','Мобы','Грани','Обводка'], on:true},
-    {t:'Броня цели', d:'Ряд стеклянных чипов с бронёй цели и остатком прочности над головой', chips:['Значки предметов','Процент'], on:true},
-    {t:'Метка-пинг', d:'Ставит светящуюся метку туда, куда вы смотрите: пульсирующая волна на земле', chips:['СКМ','Волна на земле','Звук'], on:true},
-    {t:'Падающие звёзды', d:'Метеоры проносятся по ночному небу со светящимся градиентным хвостом', chips:['Только ночью','Свечение'], on:true},
-    {t:'Парящие кубики', d:'Мягкие стеклянные кубики дрейфуют и переливаются вокруг вас', chips:['Свечение','Градиент'], on:true},
-    {t:'Метки-вейпоинты', d:'Светящаяся метка по клавише: имя, дистанция, поднимающийся луч и стрелки у края', chips:['Поднимающийся луч','Стрелки у края'], on:true},
-    {t:'Облачка сообщений', d:'Сообщения из чата всплывают над головой стеклянными облачками и плавно исчезают', chips:['Стеклянный фон','Своё сообщение'], on:true},
-    {t:'Физика предметов', d:'Выброшенные предметы не висят и не крутятся: лежат плашмя, большая стопка — горкой', chips:['Плашмя','Стопка горкой'], on:true},
-    {t:'Частицы мира', d:'Светлячки ночью, пыльца днём, снег по желанию', chips:['Светлячки ночью','Снег','Пыльца днём'], on:true},
-    {t:'Ники (NameTags)', d:'Ник над игроком на стеклянной табличке с цветом команды, HP, бронёй и предметом', chips:['Здоровье','Броня и руки','Пинг'], on:true},
-    {t:'Чистый экран', d:'Убирает огонь на экране, тыкву на голове, тошноту, темноту и туман в лаве/воде', chips:['Огонь','Тыква','Тошнота','Лава/Вода'], on:true},
-    {t:'Погода', d:'Своя погода на шейдерах: Гроза, Затмение, Кровавая луна, Сакура, Звездопад, Пепел', chips:['Ясно','Кровавая луна','Сакура','Звездопад'], on:true},
-    {t:'Небо', d:'Шейдерные небеса: Перелив, Опал, Голограмма, Северное сияние, Космос, Синтвейв', chips:['Перелив','Голограмма','Северное сияние','Космос'], on:true},
-    {t:'Объёмный туман', d:'Настоящий 3D-туман на краю прорисовки вместо плоского: клубится и светится от солнца', chips:['3D-туман','Свечение от солнца'], on:true}
-  ],
-  combat: [
-    {t:'Эффект убийства', d:'Там, где пал противник, катсцена в мире — вертолёт уносит тело, НЛО, чёрная дыра', chips:['Вертолёт','Дрон','НЛО','Чёрная дыра','Молния'], on:true},
-    {t:'Тотем', d:'Сработал тотем — остров скажет, сколько осталось, по краям экрана золотая вспышка', chips:['Вспышка','Счётчик над головой','Золотой взрыв'], on:true},
-    {t:'Прицел', d:'Свой прицел: форма, цвет, размер; раскрывается, пока удар не готов', chips:['Крест','Точка','Крест и точка','Кольцо'], on:true},
-    {t:'Хитмаркер', d:'Попадание, которое подтвердил сервер — у прицела разлетаются четыре чёрточки', chips:['Белый','Лёд','Золото','Мята'], on:true},
-    {t:'Траектория', d:'Куда полетит то, что в руке: лук, арбалет, трезубец, жемчуг, зелье, пузырёк опыта', chips:['Неон','Пунктир','Ртуть'], on:true},
-    {t:'Метка цели', d:'Знак на том, кого бьёшь: за стенами не виден', chips:['Кольцо','Скобы','Души','Созвездие','Спираль'], on:true},
-    {t:'Радиус удара', d:'Кольцо на земле по дистанции удара: зелёное, когда игрок внутри', chips:['Бегущий блик','Кольцо вокруг других'], on:true},
-    {t:'Счётчик попаданий', d:'Стеклянная плашка над игроком: попадания, взмахи в радиусе и точность', chips:['Плашка над собой','Статистика'], on:true},
-    {t:'Пузыри удара', d:'Расходящаяся волна акцента ровно в точке попадания', chips:['Вспышка в центре'], on:true},
-    {t:'Цвет удара', d:'Своя вспышка на существах при уроне вместо красной', chips:['Свой цвет','Сила'], on:true},
-    {t:'Частицы удара', d:'Вспышка частиц, когда сервер засчитал твой удар', chips:['Искры','Разлом','Звёзды','Сердечки','Ртуть'], on:true},
-    {t:'Звук удара', d:'Свой звук, когда удар засчитан: стеклянный «тинь», глухой удар, капля или электро', chips:['Стекло','Удар','Капля','Электро'], on:true},
-    {t:'Светлячки', d:'Стайка светящихся точек кружит вокруг цели после удара и плавно гаснет', chips:['Лететь за целью','Свечение'], on:true}
-  ],
-  player: [
-    {t:'Руки', d:'Положение и размер рук от первого лица', chips:['Классика','Компакт','Низко','Широко'], on:true},
-    {t:'Шейдер рук', d:'Рука от первого лица на своём шейдере: хром, неон, голограмма, перелив, лава, код', chips:['Хром','Неон','Перелив','Галактика','Код'], on:true},
-    {t:'Аура', d:'Свет вокруг тебя со стороны: орбиты, огоньки, спираль, пламя, разряды молний, клинки', chips:['Орбиты','Огоньки','Спираль','Клинки','Планеты'], on:true},
-    {t:'Анимация удара', d:'Свой взмах мечом и инструментами; удар быстрее не становится', chips:['Плавный','Рубящий','Выпад','Вихрь'], on:true},
-    {t:'Зум', d:'Удерживай C — мир плавно приближается, колесо меняет силу', chips:['Клавиша C','Колесо меняет силу'], on:true},
-    {t:'Свап элитр', d:'Меняет элитры и нагрудник по клавише с автозакрытием инвентаря', chips:['Закрывать инвентарь'], on:true},
-    {t:'Свап в оффхенд (ФТ/Тотем)', d:'Меняет тотем, голову (сферу), щит или золотое яблоко в оффхенд по клавише', chips:['Тотем','Голова (сфера)','Щит','Чарка'], on:true},
-    {t:'Размытие движения', d:'Мир смазывается по движению камеры, руки остаются чёткими (Motion Blur)', chips:['Камера','След'], on:true},
-    {t:'Растяжение', d:'Мир рисуется в другом соотношении сторон — как растяг 4:3; интерфейс не трогается', chips:['4:3','5:4','16:10','3:2'], on:true},
-    {t:'Свободный обзор', d:'Держи клавишу — камера облетает тебя, ты смотришь куда смотрел (FreeLook)', chips:['Плавный возврат'], on:true},
-    {t:'Быстрый свап', d:'Быстрое переключение хотбара на жемчуг, заряд ветра, золотое яблоко или тотем', chips:['Жемчуг','Заряд ветра','Золотое яблоко','Тотем'], on:true}
-  ],
-  ui: [
-    {t:'Команды чата', d:'Строки с точкой — команды SightVisuals, на сервер не уходят: .help, .bind, .cfg, .toggle', chips:['.help','.bind','.cfg','.toggle'], on:true},
-    {t:'Главное меню', d:'«Играть» и «Продолжить», персонаж и космос вместо ванильного меню', chips:['Космос','Последний кадр','Ванильный','Параллакс'], on:true},
-    {t:'Экран загрузки', d:'Свой экран загрузки на шейдерах вместо экрана Mojang', chips:['Шейдерный фон'], on:true},
-    {t:'Хотбар', d:'Стеклянная полка у нижнего края: ячейку выделяет капля «Ртути», прочность — кольцами', chips:['Стекло','Минимал','Номера ячеек'], on:true},
-    {t:'Табло (Scoreboard)', d:'Табло сервера на стекле у правого края: подсвеченный заголовок, можно двигать', chips:['Акцентом','Как на сервере','Скрыть'], on:true},
-    {t:'Таб (Tab)', d:'Список игроков на стекле под островом: головы, пинг полосками и в мс, очки, шапка', chips:['Как на сервере','По имени','По пингу'], on:true},
-    {t:'Чат', d:'Одно стекло под сообщениями вместо серых полос: новые выезжают снизу, упоминания золотом', chips:['Стекло','Дым','Без фона'], on:true},
-    {t:'Инвентарь', d:'Мир за инвентарём и сундуками размыт и подсвечен темой, окно мягко вырастает', chips:['Размытие','Плавное открытие','Свет ячейки'], on:true},
-    {t:'Подсветка зелий', d:'Мягкая заливка под зельями и стрелами с эффектами: зелёная для баффов, красная для дебаффов', chips:['Бафф/Дебафф','Цвет эффекта','Квадрат','Круг'], on:true},
-    {t:'Боссбар', d:'Полосы боссов из жидкого стекла цвета босса со «следом» урона; уходят под остров', chips:['Процент','Рисунки сервера'], on:true},
-    {t:'Предпросмотр шалкера', d:'При наведении на шалкер в любом контейнере у курсора открывается стеклянная панель', chips:['Стеклянный фон','Количество в стаке'], on:true}
-  ]
-};
-
-function renderCat(k, el) {
-  document.querySelectorAll('.g-cat').forEach(item => item.classList.remove('active'));
-  if (el) el.classList.add('active');
-  document.getElementById('guiGrid').innerHTML = db[k].map(m =>
-    '<div class="m-card">' +
-      '<div class="m-head"><span>' + m.t + '</span><label class="sw"><input type="checkbox" ' + (m.on ? 'checked' : '') + '><span class="sl"></span></label></div>' +
-      '<div class="m-desc">' + m.d + '</div>' +
-      '<div class="m-chips">' + m.chips.map((ch, i) => '<span class="chip ' + (i === 0 ? 'on' : '') + '" onclick="pickChip(this,\'' + ch + '\')">' + ch + '</span>').join('') + '</div>' +
-      '<div class="m-dots">' +
-        '<span class="cdot" style="background:#5ce1e6"></span>' +
-        '<span class="cdot" style="background:#a855f7"></span>' +
-        '<span class="cdot" style="background:#f43f5e"></span>' +
-        '<span class="cdot" style="background:#facc15"></span>' +
-        '<span class="cdot" style="background:#ffffff"></span>' +
-      '</div>' +
-    '</div>'
-  ).join('');
-}
-function pickChip(el, name) {
-  el.parentElement.querySelectorAll('.chip').forEach(item => item.classList.remove('on'));
-  el.classList.add('on');
-  document.getElementById('prevStyle').innerText = 'Режим: ' + name;
-}
-renderCat('hud');
-
-function setLang(l) {
-  document.getElementById('l-ru').classList.toggle('active', l === 'ru');
-  document.getElementById('l-en').classList.toggle('active', l === 'en');
-  document.querySelectorAll('[data-ru]').forEach(el => { el.innerText = el.getAttribute('data-' + l); });
-  sync();
-}
-function go(id) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  if (document.getElementById('n-' + id)) document.getElementById('n-' + id).classList.add('active');
-  scrollTo({top: 0, behavior: 'smooth'});
-}
-function openAuth() {
-  const u = localStorage.getItem('sv');
-  if (u) return go(u.toLowerCase() === 'admin' ? 'adm' : 'cab');
-  document.getElementById('modal').classList.add('open');
-}
-function login(e) {
-  e.preventDefault();
-  const u = document.getElementById('uInp').value.trim();
-  localStorage.setItem('sv', u);
-  document.getElementById('modal').classList.remove('open');
-  sync();
-  go(u.toLowerCase() === 'admin' ? 'adm' : 'cab');
-}
-function logout() { localStorage.removeItem('sv'); sync(); go('home'); }
-function sync() {
-  const u = localStorage.getItem('sv');
-  document.getElementById('authBtn').innerText = u || 'Войти';
-  document.getElementById('n-cab').style.display = u ? 'inline' : 'none';
-  document.getElementById('n-adm').style.display = (u && u.toLowerCase() === 'admin') ? 'inline' : 'none';
-  if (u) document.getElementById('userTitle').innerText = 'Привет, ' + u;
-  const savedBanner = localStorage.getItem('sv_banner');
-  if (savedBanner) document.getElementById('bannerTxt').innerText = savedBanner;
-  renderTickets();
-}
-function saveAdm() {
-  localStorage.setItem('sv_banner', document.getElementById('admBanner').value);
-  localStorage.setItem('sv_link', document.getElementById('admLink').value);
-  sync();
-  alert('Настройки сохранены!');
-}
-function dlFile() {
-  const l = localStorage.getItem('sv_link');
-  if (l) window.open(l, '_blank');
-  else alert('Укажи прямую ссылку на файл в Админ-панели (войди под логином admin)!');
-}
-function sendTicket(e) {
-  e.preventDefault();
-  const raw = localStorage.getItem('sv_tickets');
-  const list = raw ? JSON.parse(raw) : [];
-  list.push({n: document.getElementById('tNick').value, m: document.getElementById('tMsg').value});
-  localStorage.setItem('sv_tickets', JSON.stringify(list));
-  e.target.reset();
-  renderTickets();
-  alert('Тикет отправлен!');
-}
-function renderTickets() {
-  const raw = localStorage.getItem('sv_tickets');
-  const list = raw ? JSON.parse(raw) : [];
-  const box = document.getElementById('admTickets');
-  if (box && list.length) {
-    box.innerHTML = list.map(t => '<div class="m-card" style="margin-bottom:8px;"><b>' + t.n + ':</b> ' + t.m + '</div>').join('');
-  }
-}
-sync();
-</script>
+  <script src="app.js"></script>
 </body>
 </html>

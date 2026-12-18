@@ -21,9 +21,10 @@ nav a:hover, nav a.active { color: #fff; }
 .lang-box { display: flex; border-radius: 99px; padding: 2px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); }
 .lang-opt { background: transparent; border: none; color: var(--muted); padding: 4px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
 .lang-opt.active { background: #fff; color: #05070c; }
-.soc-link { width: 33px; height: 33px; border-radius: 50%; display: grid; place-items: center; color: #cbd5e1; border: 1px solid var(--border); background: rgba(255,255,255,0.03); text-decoration: none; }
+.soc-link { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #cbd5e1; border: 1px solid var(--border); background: rgba(255,255,255,0.03); text-decoration: none; transition: 0.2s; }
+.soc-link:hover { color: #fff; border-color: var(--accent); transform: translateY(-1px); }
 .btn-white { background: #fff; color: #05070c; border: none; padding: 8px 20px; border-radius: 99px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
-.btn-dark { background: rgba(255,255,255,0.06); color: #fff; border: 1px solid var(--border); padding: 11px 24px; border-radius: 99px; font-size: 14px; cursor: pointer; }
+.btn-dark { background: rgba(255,255,255,0.06); color: #fff; border: 1px solid var(--border); padding: 11px 24px; border-radius: 99px; font-size: 14px; cursor: pointer; text-decoration: none; }
 .view { display: none; flex: 1; position: relative; z-index: 2; }
 .view.active { display: block; }
 .hero { text-align: center; max-width: 820px; margin: 68px auto 52px; padding: 0 20px; position: relative; }
@@ -95,12 +96,15 @@ footer { border-top: 1px solid var(--border); background: #030509; padding: 60px
 </head>
 <body>
 <canvas id="bg-canvas"></canvas>
-<div class="top-bar"><span id="topBannerText" data-ru="SightVisuals 1.21.11 — Liquid Glass интерфейс и 69 визуальных модулей бесплатно" data-en="SightVisuals 1.21.11 — Liquid Glass UI & 69 visual modules free">SightVisuals 1.21.11 — Liquid Glass интерфейс и 69 визуальных модулей бесплатно</span><button class="top-bar-btn" onclick="navTo('download')" data-ru="Скачать →" data-en="Download →">Скачать →</button></div>
+<div class="top-bar"><span id="topBannerText" data-ru="SightVisuals 1.21.11 — Liquid Glass мод и 69 визуальных модулей бесплатно" data-en="SightVisuals 1.21.11 — Liquid Glass mod & 69 visual modules free">SightVisuals 1.21.11 — Liquid Glass мод и 69 визуальных модулей бесплатно</span><button class="top-bar-btn" onclick="navTo('download')" data-ru="Скачать мод →" data-en="Download Mod →">Скачать мод →</button></div>
 <header>
-  <div class="brand" onclick="navTo('home')"><span>SightVisuals</span></div>
+  <div class="brand" onclick="navTo('home')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.4"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+    <span>SightVisuals</span>
+  </div>
   <nav>
     <a onclick="navTo('home')" id="link-home" class="active" data-ru="Главная" data-en="Home">Главная</a>
-    <a onclick="navTo('download')" id="link-download" data-ru="Скачать" data-en="Download">Скачать</a>
+    <a onclick="navTo('download')" id="link-download" data-ru="Скачать мод" data-en="Download Mod">Скачать мод</a>
     <a onclick="navTo('support')" id="link-support" data-ru="Поддержка" data-en="Support">Поддержка</a>
     <a onclick="navTo('cabinet')" id="link-cabinet" style="display:none" data-ru="Кабинет" data-en="Dashboard">Кабинет</a>
     <a onclick="navTo('admin')" id="link-admin" style="display:none; color:var(--accent);" data-ru="Админ-панель" data-en="Admin Panel">Админ-панель</a>
@@ -110,8 +114,12 @@ footer { border-top: 1px solid var(--border); background: #030509; padding: 60px
       <button class="lang-opt active" id="lang-ru" onclick="switchLang('ru')">RU</button>
       <button class="lang-opt" id="lang-en" onclick="switchLang('en')">EN</button>
     </div>
-    <a href="https://discord.com" target="_blank" class="soc-link" title="Discord">DS</a>
-    <a href="https://t.me" target="_blank" class="soc-link" title="Telegram">TG</a>
+    <a href="http://dsc.gg" target="_blank" class="soc-link" title="Discord">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+    </a>
+    <a href="https://t.me" target="_blank" class="soc-link" title="Telegram">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+    </a>
     <button class="btn-white" id="headerAuthBtn" onclick="openAuthModal()" data-ru="Войти" data-en="Sign In">Войти</button>
   </div>
 </header>
@@ -119,11 +127,11 @@ footer { border-top: 1px solid var(--border); background: #030509; padding: 60px
 <div id="home" class="view active">
   <div class="hero">
     <div class="hero-glow"></div>
-    <div class="pill-status"><span class="pulse-dot"></span><span data-ru="Актуальная версия 1.21.11 • Полностью бесплатно" data-en="Latest release 1.21.11 • Completely free">Актуальная версия 1.21.11 • Полностью бесплатно</span></div>
+    <div class="pill-status"><span class="pulse-dot"></span><span data-ru="Fabric Mod 1.21.11 • Полностью бесплатно" data-en="Fabric Mod 1.21.11 • Completely free">Fabric Mod 1.21.11 • Полностью бесплатно</span></div>
     <h1 data-ru="Лучшие визуалы для твоего Minecraft." data-en="The best visuals for your Minecraft.">Лучшие визуалы для твоего Minecraft.</h1>
     <p data-ru="Красивые визуалы, высокий FPS и игровые помощники для версии 1.21.11 — для тех, кто хочет побеждать." data-en="Sleek visuals, high FPS and in-game HUD helpers for 1.21.11 — built for players who want to win.">Красивые визуалы, высокий FPS и игровые помощники для версии 1.21.11 — для тех, кто хочет побеждать.</p>
     <div style="display:flex; justify-content:center; gap:12px;">
-      <button class="btn-white" style="padding:13px 28px;" onclick="navTo('download')" data-ru="Скачать бесплатно →" data-en="Download Free →">Скачать бесплатно →</button>
+      <button class="btn-white" style="padding:13px 28px;" onclick="navTo('download')" data-ru="Скачать мод →" data-en="Download Mod →">Скачать мод →</button>
       <button class="btn-dark" onclick="navTo('support')" data-ru="Техподдержка" data-en="Support">Техподдержка</button>
     </div>
   </div>
@@ -140,7 +148,7 @@ footer { border-top: 1px solid var(--border); background: #030509; padding: 60px
         <div class="gui-nav-btn" onclick="selectCategory('ui',this)">Интерфейс <span>11</span></div>
       </div>
       <div>
-        <div class="gui-header"><div>Визуалы / <b id="catBreadcrumb" style="color:#fff;">HUD</b></div><div>1.21.11 • 0.48 ms</div></div>
+        <div class="gui-header"><div>Визуалы / <b id="catBreadcrumb" style="color:#fff;">HUD</b></div><div>Fabric 1.21.11 • 0.48 ms</div></div>
         <div class="gui-content" id="modulesContainer"></div>
       </div>
     </div>
@@ -159,9 +167,9 @@ footer { border-top: 1px solid var(--border); background: #030509; padding: 60px
   <div class="sec">
     <div class="sec-head"><h2 data-ru="Частые вопросы" data-en="FAQ">Частые вопросы</h2></div>
     <div class="faq-box">
-      <div class="faq-row glass" onclick="this.classList.toggle('open')"><div class="faq-q"><span>SightVisuals действительно бесплатный?</span><span>+</span></div><div class="faq-a">Да, весь функционал клиента, косметика и обновления для 1.21.11 доступны бесплатно навсегда.</div></div>
-      <div class="faq-row glass" onclick="this.classList.toggle('open')"><div class="faq-q"><span>Как установить клиент на Minecraft 1.21.11?</span><span>+</span></div><div class="faq-a">Скачай лаунчер или .jar файл для Fabric 1.21.11 во вкладке «Скачать».</div></div>
-      <div class="faq-row glass" onclick="this.classList.toggle('open')"><div class="faq-q"><span>Разрешён ли SightVisuals на серверах?</span><span>+</span></div><div class="faq-a">Клиент содержит только визуальные улучшения и HUD-таймеры, разрешённые на популярных серверах.</div></div>
+      <div class="faq-row glass" onclick="this.classList.toggle('open')"><div class="faq-q"><span>SightVisuals действительно бесплатный?</span><span>+</span></div><div class="faq-a">Да, весь функционал мода, косметика и обновления для 1.21.11 доступны бесплатно навсегда.</div></div>
+      <div class="faq-row glass" onclick="this.classList.toggle('open')"><div class="faq-q"><span>Как установить мод на Minecraft 1.21.11?</span><span>+</span></div><div class="faq-a">Скачай файл SightVisuals-1.21.11.jar во вкладке «Скачать мод» и закинь его в папку mods (требуется Fabric 1.21.11 и Fabric API).</div></div>
+      <div class="faq-row glass" onclick="this.classList.toggle('open')"><div class="faq-q"><span>Разрешён ли SightVisuals на серверах?</span><span>+</span></div><div class="faq-a">Мод содержит только визуальные улучшения и HUD-таймеры, разрешённые на популярных серверах.</div></div>
     </div>
   </div>
 
@@ -169,30 +177,52 @@ footer { border-top: 1px solid var(--border); background: #030509; padding: 60px
     <div class="cta-card">
       <div style="font-size:12px; color:#bfdbfe;">Бесплатно навсегда. Без подписок и ключей.</div>
       <h2>Прокачай свой Minecraft</h2>
-      <p style="color:#dbeafe; max-width:520px; margin:0 auto 26px; font-size:15px;">Скачай SightVisuals для 1.21.11 и получи высокий FPS, множество функций, косметику и помощников для популярных серверов.</p>
-      <button class="btn-white" style="padding:13px 28px;" onclick="navTo('download')">Скачать бесплатно</button>
+      <p style="color:#dbeafe; max-width:520px; margin:0 auto 26px; font-size:15px;">Скачай мод SightVisuals для 1.21.11 и получи высокий FPS, множество функций, косметику и помощников для популярных серверов.</p>
+      <button class="btn-white" style="padding:13px 28px;" onclick="navTo('download')">Скачать мод бесплатно</button>
     </div>
   </div>
 </div>
 <div id="download" class="view">
   <div class="panel-box glass">
-    <h2>Скачать SightVisuals 1.21.11</h2>
-    <p style="color:var(--muted); margin:10px 0 24px;">Выбери подходящую сборку для запуска на версии 1.21.11:</p>
-    <div class="mod-box" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;"><div><b>SightVisuals Launcher (Windows x64)</b><div class="mod-txt" style="margin:3px 0 0;">Автоустановка • 1.21.11 • Free</div></div><button class="btn-white" onclick="triggerDownload('exe')">Скачать</button></div>
-    <div class="mod-box" style="display:flex; justify-content:space-between; align-items:center;"><div><b>SightVisuals Mod (.jar Fabric 1.21.11)</b><div class="mod-txt" style="margin:3px 0 0;">Для папки mods • Free</div></div><button class="btn-white" onclick="triggerDownload('jar')">Скачать</button></div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h2>Скачать SightVisuals 1.21.11</h2>
+      <span class="role-badge r-admin">Fabric Mod • Free</span>
+    </div>
+    <p style="color:var(--muted); margin-bottom:24px; font-size:14px;">Мод устанавливается в папку <b>mods</b> для Minecraft 1.21.11 (требуется Fabric Loader и Fabric API).</p>
+    <div class="mod-box" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; border-color:rgba(56,189,248,0.3);">
+      <div><b style="font-size:15px;">SightVisuals-1.21.11.jar</b><div class="mod-txt" style="margin:4px 0 0;">Актуальная сборка • Все 69 визуальных модулей • Шейдер «Ртуть»</div></div>
+      <button class="btn-white" onclick="triggerDownload('jar')">Скачать .jar</button>
+    </div>
+    <div class="mod-box" style="background:rgba(255,255,255,0.015);">
+      <div style="font-weight:600; font-size:13.5px; margin-bottom:8px;">Инструкция по установке:</div>
+      <div class="mod-txt" style="margin:0; line-height:1.6;">1. Установи <b>Fabric 1.21.11</b> и <b>Fabric API</b>.<br>2. Перемести <b>SightVisuals-1.21.11.jar</b> в папку <code>.minecraft/mods</code>.<br>3. Нажми <b>Right Shift</b> в игре для открытия меню визуалов.</div>
+    </div>
   </div>
 </div>
 
 <div id="support" class="view">
-  <div class="panel-box glass">
-    <h2>Техническая поддержка</h2>
-    <p style="color:var(--muted); margin:10px 0 22px;">Опиши проблему — тикет сразу попадёт в панель администраторов.</p>
-    <form onsubmit="createTicket(event)">
-      <input type="text" id="supNick" placeholder="Твой никнейм в игре или Discord" required>
-      <select id="supTopic"><option>Помощь с установкой 1.21.11</option><option>Сообщить об ошибке</option><option>Предложить новый визуал</option></select>
-      <textarea rows="4" id="supText" placeholder="Подробно опиши свой вопрос..." required></textarea>
-      <button class="btn-white" style="width:100%; padding:12px;">Отправить обращение</button>
-    </form>
+  <div class="adm-wrap" style="max-width:960px;">
+    <div class="adm-grid" style="grid-template-columns: 1fr 1.15fr;">
+      <div class="glass" style="border-radius:20px; padding:28px; height:fit-content;">
+        <h2 style="font-size:22px; margin-bottom:8px;">Создать обращение</h2>
+        <p style="color:var(--muted); font-size:13.5px; margin-bottom:20px;">Опиши вопрос — ответ администратора появится в окне справа.</p>
+        <form onsubmit="createTicket(event)">
+          <input type="text" id="supNick" placeholder="Твой никнейм в игре или Telegram" required>
+          <select id="supTopic"><option>Помощь с установкой мода (.jar 1.21.11)</option><option>Сообщить о баге / краше</option><option>Предложить новый визуал</option><option>Другой вопрос</option></select>
+          <textarea rows="4" id="supText" placeholder="Подробно опиши ситуацию..." required></textarea>
+          <button class="btn-white" style="width:100%; padding:12px;">Отправить тикет</button>
+        </form>
+        <div style="display:flex; gap:10px; margin-top:16px;">
+          <a href="https://t.me" target="_blank" class="btn-dark" style="flex:1; text-align:center; font-size:13px;">Telegram канал</a>
+          <a href="http://dsc.gg" target="_blank" class="btn-dark" style="flex:1; text-align:center; font-size:13px;">Discord сервер</a>
+        </div>
+      </div>
+      <div class="glass" style="border-radius:20px; padding:28px;">
+        <h3 style="font-size:18px; margin-bottom:6px;">Мои обращения и ответы</h3>
+        <p style="color:var(--muted); font-size:13px; margin-bottom:18px;">История тикетов и ответы команды SightVisuals</p>
+        <div id="userTicketsList" style="color:var(--muted); font-size:13.5px;">У тебя пока нет отправленных тикетов.</div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -202,11 +232,10 @@ footer { border-top: 1px solid var(--border); background: #030509; padding: 60px
       <div><h2 id="cabUser">Профиль</h2><span id="cabRole" class="role-badge r-user" style="display:inline-block; margin-top:6px;">Пользователь</span></div>
       <button class="btn-dark" onclick="logout()">Выйти</button>
     </div>
-    <p style="color:var(--muted); margin-bottom:22px;">Доступ к сборке SightVisuals 1.21.11 активен навсегда.</p>
-    <button class="btn-white" onclick="navTo('download')">Перейти к загрузке клиента</button>
+    <p style="color:var(--muted); margin-bottom:22px;">Доступ к моду SightVisuals 1.21.11 активен навсегда.</p>
+    <button class="btn-white" onclick="navTo('download')">Перейти к загрузке мода</button>
   </div>
 </div>
-
 <div id="admin" class="view">
   <div class="adm-wrap">
     <div class="adm-grid">
@@ -226,7 +255,7 @@ footer { border-top: 1px solid var(--border); background: #030509; padding: 60px
             <div class="s-card"><span>Всего пользователей</span><h3 id="stTotalUsers">0</h3></div>
             <div class="s-card"><span>Администраторов</span><h3 id="stAdmins">1</h3></div>
             <div class="s-card"><span>Активных тикетов</span><h3 id="stTickets">0</h3></div>
-            <div class="s-card"><span>Версия клиента</span><h3>1.21.11</h3></div>
+            <div class="s-card"><span>Формат сборки</span><h3>Fabric .jar</h3></div>
           </div>
         </div>
         <div id="pane-users" class="adm-pane glass">
@@ -243,8 +272,7 @@ footer { border-top: 1px solid var(--border); background: #030509; padding: 60px
         <div id="pane-site" class="adm-pane glass">
           <h3 style="margin-bottom:18px;">Конфигурация сайта</h3>
           <input type="text" id="cfgBanner" placeholder="Текст верхнего баннера">
-          <input type="text" id="cfgExe" placeholder="Ссылка на Launcher (.exe)">
-          <input type="text" id="cfgJar" placeholder="Ссылка на Fabric Mod (.jar)">
+          <input type="text" id="cfgJar" placeholder="Прямая ссылка на мод SightVisuals-1.21.11.jar">
           <button class="btn-white" onclick="saveSiteConfig()">Сохранить конфигурацию</button>
         </div>
         <div id="pane-tickets" class="adm-pane glass"><h3 style="margin-bottom:18px;">Обращения пользователей</h3><div id="admTicketsList" style="color:var(--muted);">Обращений пока нет.</div></div>
@@ -271,10 +299,17 @@ footer { border-top: 1px solid var(--border); background: #030509; padding: 60px
 
 <footer>
   <div class="foot-cols">
-    <div><h3 style="font-size:22px; font-weight:800; margin-bottom:12px;">Лучшие визуалы<br>для твоего Minecraft.</h3><div style="font-size:13px; color:var(--muted);">Версия: <b style="color:#fff;">1.21.11</b> • Доступ: <b style="color:#38bdf8;">Бесплатно</b></div></div>
-    <div class="foot-col"><h4 style="margin-bottom:12px;">Продукт</h4><a onclick="navTo('home')">Главная</a><a onclick="navTo('download')">Скачать</a><a onclick="navTo('support')">Поддержка</a></div>
+    <div>
+      <h3 style="font-size:22px; font-weight:800; margin-bottom:12px;">Лучшие визуалы<br>для твоего Minecraft.</h3>
+      <div style="font-size:13px; color:var(--muted); margin-bottom:16px;">Версия: <b style="color:#fff;">1.21.11 (Fabric Mod)</b> • Доступ: <b style="color:#38bdf8;">Бесплатно</b></div>
+      <div style="display:flex; gap:10px;">
+        <a href="http://dsc.gg" target="_blank" class="soc-link" title="Discord"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg></a>
+        <a href="https://t.me" target="_blank" class="soc-link" title="Telegram"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-col"><h4 style="margin-bottom:12px;">Продукт</h4><a onclick="navTo('home')">Главная</a><a onclick="navTo('download')">Скачать мод</a><a onclick="navTo('support')">Поддержка</a></div>
     <div class="foot-col"><h4 style="margin-bottom:12px;">Возможности</h4><a onclick="navTo('home')">Косметика</a><a onclick="navTo('home')">HUD и Остров</a><a onclick="navTo('home')">Шейдеры рук</a></div>
-    <div class="foot-col"><h4 style="margin-bottom:12px;">Соцсети</h4><a href="https://discord.com" target="_blank">Discord</a><a href="https://t.me" target="_blank">Telegram</a></div>
+    <div class="foot-col"><h4 style="margin-bottom:12px;">Сообщество</h4><a href="http://dsc.gg" target="_blank">Discord</a><a href="https://t.me" target="_blank">Telegram</a></div>
   </div>
 </footer>
 <script>
@@ -392,7 +427,6 @@ const modulesDB = {
     ]
   }
 };
-
 let currentCat = 'hud';
 function selectCategory(key, el) {
   currentCat = key;
@@ -425,14 +459,10 @@ function renderModules(list) {
       const sp = document.createElement('span');
       sp.className = 'm-tag' + (i === 0 ? ' on' : '');
       sp.textContent = tg;
-      sp.onclick = () => {
-        tags.querySelectorAll('.m-tag').forEach(x => x.classList.remove('on'));
-        sp.classList.add('on');
-      };
+      sp.onclick = () => { tags.querySelectorAll('.m-tag').forEach(x => x.classList.remove('on')); sp.classList.add('on'); };
       tags.appendChild(sp);
     });
-    card.append(top, desc, tags);
-    box.appendChild(card);
+    card.append(top, desc, tags); box.appendChild(card);
   });
 }
 selectCategory('hud');
@@ -488,7 +518,6 @@ function processAuth(e) {
   navTo(s.role === 'admin' ? 'admin' : 'cabinet');
 }
 function logout() { localStorage.removeItem('sv_session'); syncSession(); navTo('home'); }
-
 function syncSession() {
   const s = JSON.parse(localStorage.getItem('sv_session') || 'null');
   document.getElementById('headerAuthBtn').innerText = s ? s.login : 'Войти';
@@ -500,7 +529,6 @@ function syncSession() {
   }
   const b = localStorage.getItem('sv_cfg_banner');
   if (b) { document.getElementById('topBannerText').innerText = b; document.getElementById('cfgBanner').value = b; }
-  document.getElementById('cfgExe').value = localStorage.getItem('sv_cfg_exe') || '';
   document.getElementById('cfgJar').value = localStorage.getItem('sv_cfg_jar') || '';
   renderAdminData();
 }
@@ -531,7 +559,6 @@ function setUserRole(login, role) {
 }
 function saveSiteConfig() {
   localStorage.setItem('sv_cfg_banner', document.getElementById('cfgBanner').value);
-  localStorage.setItem('sv_cfg_exe', document.getElementById('cfgExe').value);
   localStorage.setItem('sv_cfg_jar', document.getElementById('cfgJar').value);
   addLog('Обновлены настройки сайта'); syncSession(); alert('Настройки сохранены');
 }
@@ -539,15 +566,23 @@ function createTicket(e) {
   e.preventDefault();
   const raw = localStorage.getItem('sv_tickets_v2');
   const t = raw ? JSON.parse(raw) : new Array();
-  t.unshift({id: Date.now(), nick: document.getElementById('supNick').value, topic: document.getElementById('supTopic').value, text: document.getElementById('supText').value, status: 'Открыт'});
+  t.unshift({id: Date.now(), nick: document.getElementById('supNick').value, topic: document.getElementById('supTopic').value, text: document.getElementById('supText').value, reply: '', status: 'Открыт'});
   localStorage.setItem('sv_tickets_v2', JSON.stringify(t));
-  e.target.reset(); renderAdminData(); alert('Тикет отправлен');
+  e.target.reset(); renderAdminData(); alert('Тикет отправлен! Ответ появится в окне справа.');
+}
+function replyTicket(id) {
+  const inp = document.getElementById('rep-inp-' + id);
+  if (!inp || !inp.value.trim()) return alert('Напиши текст ответа');
+  const raw = localStorage.getItem('sv_tickets_v2');
+  const t = raw ? JSON.parse(raw) : new Array();
+  const item = t.find(x => x.id === id);
+  if (item) { item.reply = inp.value.trim(); item.status = 'Есть ответ'; localStorage.setItem('sv_tickets_v2', JSON.stringify(t)); addLog('Ответ на тикет #' + id); renderAdminData(); }
 }
 function closeTicket(id) {
   const raw = localStorage.getItem('sv_tickets_v2');
   const t = raw ? JSON.parse(raw) : new Array();
   const item = t.find(x => x.id === id);
-  if (item) { item.status = 'Решён'; localStorage.setItem('sv_tickets_v2', JSON.stringify(t)); renderAdminData(); }
+  if (item) { item.status = 'Закрыт'; localStorage.setItem('sv_tickets_v2', JSON.stringify(t)); renderAdminData(); }
 }
 function renderAdminData() {
   const users = getUsers();
@@ -557,7 +592,7 @@ function renderAdminData() {
   const logs = rawL ? JSON.parse(rawL) : new Array();
   document.getElementById('stTotalUsers').innerText = users.length;
   document.getElementById('stAdmins').innerText = users.filter(x => x.role === 'admin').length;
-  document.getElementById('stTickets').innerText = tickets.filter(x => x.status === 'Открыт').length;
+  document.getElementById('stTickets').innerText = tickets.filter(x => x.status !== 'Закрыт').length;
 
   const tbody = document.getElementById('usersTableBody');
   tbody.innerHTML = '';
@@ -579,33 +614,66 @@ function renderAdminData() {
   });
 
   const tBox = document.getElementById('admTicketsList');
-  if (tickets.length) {
-    tBox.innerHTML = '';
+  if (tBox) {
+    tBox.innerHTML = tickets.length ? '' : 'Обращений пока нет.';
     tickets.forEach(x => {
-      const card = document.createElement('div'); card.className = 'mod-box'; card.style.marginBottom = '10px';
+      const card = document.createElement('div'); card.className = 'mod-box'; card.style.marginBottom = '12px';
       const head = document.createElement('div'); head.className = 'mod-top';
-      const st = document.createElement('span'); st.textContent = x.nick + ' — ' + x.topic;
-      const bg = document.createElement('span'); bg.className = 'role-badge ' + (x.status === 'Открыт' ? 'r-admin' : 'r-user'); bg.textContent = x.status;
+      const st = document.createElement('span'); st.textContent = x.nick + ' • ' + x.topic;
+      const bg = document.createElement('span'); bg.className = 'role-badge ' + (x.status === 'Закрыт' ? 'r-user' : 'r-admin'); bg.textContent = x.status;
       head.append(st, bg);
       const txt = document.createElement('div'); txt.className = 'mod-txt'; txt.textContent = x.text;
       card.append(head, txt);
-      if (x.status === 'Открыт') {
-        const btn = document.createElement('button'); btn.className = 'act-btn'; btn.textContent = 'Закрыть тикет';
-        btn.onclick = () => closeTicket(x.id); card.appendChild(btn);
+      if (x.reply) {
+        const rep = document.createElement('div');
+        rep.style.cssText = 'background:rgba(56,189,248,0.1); border-left:2px solid #38bdf8; padding:8px 12px; border-radius:6px; font-size:12px; margin-bottom:10px; color:#e0f2fe;';
+        rep.textContent = 'Ответ админа: ' + x.reply; card.appendChild(rep);
+      }
+      if (x.status !== 'Закрыт') {
+        const row = document.createElement('div'); row.style.cssText = 'display:flex; gap:8px; margin-top:8px;';
+        const inp = document.createElement('input'); inp.id = 'rep-inp-' + x.id; inp.placeholder = 'Написать ответ пользователю...';
+        inp.style.cssText = 'margin:0; padding:7px 10px; font-size:12px;';
+        const bRep = document.createElement('button'); bRep.className = 'act-btn'; bRep.textContent = 'Ответить';
+        bRep.onclick = () => replyTicket(x.id);
+        const bCls = document.createElement('button'); bCls.className = 'act-btn'; bCls.textContent = 'Закрыть';
+        bCls.onclick = () => closeTicket(x.id);
+        row.append(inp, bRep, bCls); card.appendChild(row);
       }
       tBox.appendChild(card);
     });
   }
 
+  const uBox = document.getElementById('userTicketsList');
+  if (uBox) {
+    uBox.innerHTML = tickets.length ? '' : 'У тебя пока нет отправленных тикетов.';
+    tickets.forEach(x => {
+      const card = document.createElement('div'); card.className = 'mod-box'; card.style.marginBottom = '10px';
+      const head = document.createElement('div'); head.className = 'mod-top';
+      const st = document.createElement('span'); st.textContent = x.topic;
+      const bg = document.createElement('span'); bg.className = 'role-badge ' + (x.status === 'Есть ответ' ? 'r-admin' : 'r-user'); bg.textContent = x.status;
+      head.append(st, bg);
+      const txt = document.createElement('div'); txt.className = 'mod-txt'; txt.textContent = x.nick + ': ' + x.text;
+      card.append(head, txt);
+      if (x.reply) {
+        const rep = document.createElement('div');
+        rep.style.cssText = 'background:rgba(56,189,248,0.12); border-left:2px solid #38bdf8; padding:8px 12px; border-radius:6px; font-size:12.5px; color:#cffafe;';
+        rep.textContent = 'Поддержка SightVisuals: ' + x.reply; card.appendChild(rep);
+      }
+      uBox.appendChild(card);
+    });
+  }
+
   const logBox = document.getElementById('admLogsList');
-  logBox.innerHTML = '';
-  if (!logs.length) logBox.textContent = 'Журнал пуст.';
-  else logs.forEach(l => { const row = document.createElement('div'); row.textContent = l; logBox.appendChild(row); });
+  if (logBox) {
+    logBox.innerHTML = '';
+    if (!logs.length) logBox.textContent = 'Журнал пуст.';
+    else logs.forEach(l => { const row = document.createElement('div'); row.textContent = l; logBox.appendChild(row); });
+  }
 }
 function triggerDownload(ext) {
   const url = localStorage.getItem('sv_cfg_' + ext);
   if (url) window.open(url, '_blank');
-  else alert('Ссылка на .' + ext + ' ещё не задана в настройках Админ-панели');
+  else alert('Ссылка на мод .jar ещё не задана в настройках Админ-панели');
 }
 function navTo(id) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -623,4 +691,5 @@ syncSession();
 </script>
 </body>
 </html>
+
 

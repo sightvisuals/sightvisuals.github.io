@@ -16,21 +16,11 @@
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
 body { background: radial-gradient(circle at 50% -10%, #0d2238 0%, #05080f 55%); color: #fff; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
 #snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
-
-/* Настоящий ледяной Liquid Glass */
-.liquid {
-  background: var(--glass-bg);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  border: 1px solid var(--glass-border);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 -1px 1px rgba(92, 225, 230, 0.12);
-}
-
+.liquid { background: var(--glass-bg); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); border: 1px solid var(--glass-border); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 -1px 1px rgba(92, 225, 230, 0.12); }
 .banner { background: linear-gradient(90deg, rgba(14,116,144,0.85), rgba(6,182,212,0.85), rgba(14,116,144,0.85)); backdrop-filter: blur(12px); padding: 9px; text-align: center; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.18); position: relative; z-index: 60; }
 .banner button { background: #fff; color: #04121c; border: none; padding: 3px 13px; border-radius: 99px; font-weight: 700; margin-left: 10px; cursor: pointer; }
-
 header { display: flex; justify-content: space-between; align-items: center; padding: 15px 7%; border-bottom: 1px solid rgba(185,240,255,0.12); background: rgba(5,8,15,0.65); backdrop-filter: blur(24px); position: sticky; top: 0; z-index: 50; }
-.logo { font-size: 19px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 10px; letter-spacing: -0.3px; }
+.logo { font-size: 19px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 10px; }
 .logo-mark { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #a5f3fc, #38bdf8); color: #04121c; display: grid; place-items: center; font-weight: 900; box-shadow: 0 0 16px var(--ice-glow); }
 nav { display: flex; gap: 24px; align-items: center; }
 nav a { color: var(--muted); cursor: pointer; font-size: 14px; font-weight: 500; transition: 0.2s; }
@@ -41,12 +31,10 @@ nav a:hover, nav a.active { color: #fff; text-shadow: 0 0 12px rgba(255,255,255,
 .lang-btn.active { background: var(--ice); color: #04121c; box-shadow: 0 0 12px var(--ice-glow); }
 .icon-btn { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #cbd5e1; text-decoration: none; transition: 0.2s; }
 .icon-btn:hover { transform: translateY(-2px); border-color: var(--ice); color: #fff; }
-
 .pill { background: linear-gradient(135deg, #ffffff, #cffafe); color: #04121c; border: none; padding: 9px 22px; border-radius: 99px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 20px rgba(92,225,230,0.25); }
 .pill:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(92,225,230,0.45); }
 .pill-glass { background: rgba(255,255,255,0.06); color: #fff; border: 1px solid var(--glass-border); padding: 11px 24px; border-radius: 99px; font-weight: 500; cursor: pointer; backdrop-filter: blur(14px); transition: 0.2s; }
 .pill-glass:hover { background: rgba(255,255,255,0.14); border-color: var(--ice); }
-
 .page { display: none; flex: 1; position: relative; z-index: 2; }
 .page.active { display: block; }
 .hero { text-align: center; max-width: 820px; margin: 55px auto 45px; padding: 0 20px; position: relative; }
@@ -54,58 +42,47 @@ nav a:hover, nav a.active { color: #fff; text-shadow: 0 0 12px rgba(255,255,255,
 .dot { width: 7px; height: 7px; background: var(--ice); border-radius: 50%; box-shadow: 0 0 10px var(--ice); }
 .hero h1 { font-size: 54px; line-height: 1.08; margin-bottom: 18px; letter-spacing: -1.5px; font-weight: 800; background: linear-gradient(180deg, #fff 30%, #a5f3fc 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 .hero p { color: var(--muted); font-size: 17px; margin-bottom: 28px; line-height: 1.55; }
-</style>
-
-
-<style>
-/* Точная копия твоего ClickGUI */
-.gui-shell { max-width: 1060px; margin: 0 auto 85px; border-radius: 22px; overflow: hidden; }
+.gui-shell { max-width: 1080px; margin: 0 auto 85px; border-radius: 22px; overflow: hidden; }
 .gui-top { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-bottom: 1px solid rgba(185,240,255,0.14); background: rgba(4,8,16,0.65); flex-wrap: wrap; gap: 10px; }
 .gui-cats { display: flex; gap: 6px; flex-wrap: wrap; }
 .g-cat { padding: 7px 13px; border-radius: 10px; font-size: 13px; color: var(--muted); cursor: pointer; display: flex; align-items: center; gap: 6px; transition: 0.15s; border: 1px solid transparent; }
 .g-cat:hover { color: #fff; background: rgba(255,255,255,0.05); }
-.g-cat.active { background: rgba(92,225,230,0.16); color: #fff; border-color: rgba(92,225,230,0.4); font-weight: 600; box-shadow: inset 0 1px 0 rgba(255,255,255,0.2); }
+.g-cat.active { background: rgba(92,225,230,0.16); color: #fff; border-color: rgba(92,225,230,0.4); font-weight: 600; }
 .g-cat b { font-size: 11px; background: rgba(255,255,255,0.1); padding: 1px 6px; border-radius: 6px; }
-.gui-body { display: grid; grid-template-columns: 230px 1fr; min-height: 440px; }
-.gui-preview { border-right: 1px solid rgba(185,240,255,0.12); padding: 24px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 60%, rgba(92,225,230,0.12), transparent 70%); position: relative; }
-.mc-rings { width: 130px; height: 130px; border-radius: 50%; border: 2px solid var(--ice); box-shadow: 0 0 25px var(--ice-glow), inset 0 0 20px var(--ice-glow); display: grid; place-items: center; position: relative; animation: pulseRing 3s infinite ease-in-out; }
+.gui-body { display: grid; grid-template-columns: 220px 1fr; min-height: 460px; }
+.gui-preview { border-right: 1px solid rgba(185,240,255,0.12); padding: 24px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 60%, rgba(92,225,230,0.12), transparent 70%); }
+.mc-rings { width: 130px; height: 130px; border-radius: 50%; border: 2px solid var(--ice); box-shadow: 0 0 25px var(--ice-glow), inset 0 0 20px var(--ice-glow); display: grid; place-items: center; animation: pulseRing 3s infinite ease-in-out; }
 @keyframes pulseRing { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
-.gui-cards { padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; align-content: start; }
-.m-card { background: rgba(9, 14, 24, 0.72); border: 1px solid rgba(185,240,255,0.14); border-radius: 14px; padding: 15px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.14); }
-.m-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 700; font-size: 14px; }
-.m-desc { font-size: 11.5px; color: var(--muted); line-height: 1.4; margin-bottom: 12px; }
-.m-chips { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
-.chip { font-size: 11px; padding: 4px 9px; border-radius: 7px; background: rgba(255,255,255,0.06); color: #cbd5e1; cursor: pointer; }
-.chip.on { background: var(--ice); color: #04121c; font-weight: 700; box-shadow: 0 0 10px var(--ice-glow); }
-.m-dots { display: flex; gap: 6px; margin-top: 8px; }
-.cdot { width: 14px; height: 14px; border-radius: 50%; cursor: pointer; border: 1px solid rgba(255,255,255,0.4); }
-
-.sw { position: relative; width: 38px; height: 21px; display: inline-block; cursor: pointer; }
+.gui-cards { padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 13px; align-content: start; max-height: 620px; overflow-y: auto; }
+.m-card { background: rgba(9, 14, 24, 0.72); border: 1px solid rgba(185,240,255,0.14); border-radius: 14px; padding: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.14); }
+.m-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 700; font-size: 13.5px; }
+.m-desc { font-size: 11.5px; color: var(--muted); line-height: 1.4; margin-bottom: 10px; }
+.m-chips { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
+.chip { font-size: 10.5px; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.06); color: #cbd5e1; cursor: pointer; }
+.chip.on { background: var(--ice); color: #04121c; font-weight: 700; }
+.m-dots { display: flex; gap: 5px; margin-top: 6px; }
+.cdot { width: 13px; height: 13px; border-radius: 50%; cursor: pointer; border: 1px solid rgba(255,255,255,0.4); }
+.sw { position: relative; width: 36px; height: 20px; display: inline-block; cursor: pointer; flex-shrink: 0; }
 .sw input { opacity: 0; width: 0; height: 0; }
 .sl { position: absolute; inset: 0; background: #1e293b; border-radius: 99px; transition: 0.2s; }
-.sl:before { content: ''; position: absolute; width: 15px; height: 15px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
+.sl:before { content: ''; position: absolute; width: 14px; height: 14px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
 input:checked + .sl { background: var(--ice); box-shadow: 0 0 12px var(--ice-glow); }
-input:checked + .sl:before { transform: translateX(17px); background: #04121c; }
-
-/* FAQ + CTA + Футер */
+input:checked + .sl:before { transform: translateX(16px); background: #04121c; }
 .faq-wrap { max-width: 800px; margin: 0 auto 85px; padding: 0 20px; }
 .sec-title { text-align: center; font-size: 32px; font-weight: 800; margin-bottom: 30px; }
 .faq-item { border-radius: 15px; margin-bottom: 12px; cursor: pointer; }
 .faq-q { padding: 18px 22px; font-weight: 600; font-size: 15px; display: flex; justify-content: space-between; }
 .faq-a { padding: 0 22px 18px; color: var(--muted); font-size: 14px; line-height: 1.55; display: none; }
 .faq-item.open .faq-a { display: block; }
-
 .cta-wrap { max-width: 980px; margin: 0 auto 85px; padding: 0 20px; }
 .cta-banner { border-radius: 24px; padding: 58px 28px; text-align: center; background: radial-gradient(circle at 50% 0%, #0ea5e9 0%, #0369a1 40%, #08182e 90%); border: 1px solid rgba(165,243,252,0.35); box-shadow: 0 25px 70px rgba(14,165,233,0.28), inset 0 1px 0 rgba(255,255,255,0.4); }
 .cta-banner h2 { font-size: 38px; font-weight: 800; margin: 10px 0 14px; }
 .cta-checks { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 22px; font-size: 12px; color: #cffafe; }
-
 .box { max-width: 650px; margin: 50px auto 80px; padding: 34px; border-radius: 22px; }
 input, textarea, select { width: 100%; padding: 12px 14px; margin-bottom: 12px; border-radius: 10px; border: 1px solid rgba(185,240,255,0.18); background: rgba(5,8,15,0.75); color: #fff; font-size: 14px; }
 .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(12px); justify-content: center; align-items: center; z-index: 100; }
 .modal.open { display: flex; }
 .modal-box { padding: 30px; border-radius: 20px; width: 90%; max-width: 380px; }
-
 footer { border-top: 1px solid rgba(185,240,255,0.12); background: #03050a; padding: 55px 8% 40px; position: relative; z-index: 2; }
 .foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 36px; max-width: 1100px; margin: 0 auto; }
 .foot-col h4 { font-size: 13px; margin-bottom: 14px; color: #fff; }
@@ -114,12 +91,10 @@ footer { border-top: 1px solid rgba(185,240,255,0.12); background: #03050a; padd
 @media (max-width: 820px) { .gui-body, .foot-grid { grid-template-columns: 1fr; } nav { display: none; } .hero h1 { font-size: 36px; } }
 </style>
 </head>
-
-
 <body>
 <canvas id="snow"></canvas>
 
-<div class="banner"><span id="bannerTxt" data-ru="❄️ SightVisuals 1.21.11 — ледяной Liquid Glass интерфейс и 80+ функций бесплатно" data-en="❄️ SightVisuals 1.21.11 — icy Liquid Glass UI & 80+ features for free">❄️ SightVisuals 1.21.11 — ледяной Liquid Glass интерфейс и 80+ функций бесплатно</span> <button onclick="go('dl')" data-ru="Скачать →" data-en="Download →">Скачать →</button></div>
+<div class="banner"><span id="bannerTxt" data-ru="❄️ SightVisuals 1.21.11 — ледяной Liquid Glass интерфейс и 72 функции бесплатно" data-en="❄️ SightVisuals 1.21.11 — icy Liquid Glass UI & 72 features for free">❄️ SightVisuals 1.21.11 — ледяной Liquid Glass интерфейс и 72 функции бесплатно</span> <button onclick="go('dl')" data-ru="Скачать →" data-en="Download →">Скачать →</button></div>
 
 <header>
   <div class="logo" onclick="go('home')"><div class="logo-mark">S</div><span>SightVisuals</span></div>
@@ -143,21 +118,20 @@ footer { border-top: 1px solid rgba(185,240,255,0.12); background: #03050a; padd
 
 <div id="home" class="page active">
   <div class="hero">
-    <div class="badge liquid"><span class="dot"></span> <span data-ru="Minecraft 1.21.11 • Шейдеры рук, Остров и 80+ модулей" data-en="Minecraft 1.21.11 • Hand Shaders, Dynamic Island & 80+ Modules">Minecraft 1.21.11 • Шейдеры рук, Остров и 80+ модулей</span></div>
+    <div class="badge liquid"><span class="dot"></span> <span data-ru="Minecraft 1.21.11 • Шейдеры рук, Остров и все 72 модуля" data-en="Minecraft 1.21.11 • Hand Shaders, Dynamic Island & all 72 Modules">Minecraft 1.21.11 • Шейдеры рук, Остров и все 72 модуля</span></div>
     <h1 data-ru="Лучшие визуалы для твоего Minecraft." data-en="The best visuals for your Minecraft.">Лучшие визуалы для твоего Minecraft.</h1>
     <p data-ru="Стеклянный интерфейс «Ртуть», шейдеры рук, анимации убийств и буст FPS на версии 1.21.11 — полностью бесплатно." data-en="Liquid Glass UI, hand shaders, kill effects and FPS boost for 1.21.11 — completely free forever.">Стеклянный интерфейс «Ртуть», шейдеры рук, анимации убийств и буст FPS на версии 1.21.11 — полностью бесплатно.</p>
     <button class="pill" style="padding:13px 28px; font-size:15px;" onclick="go('dl')" data-ru="Скачать бесплатно →" data-en="Download Free →">Скачать бесплатно →</button>
     <button class="pill-glass" onclick="go('sup')" data-ru="Техподдержка" data-en="Support">Техподдержка</button>
   </div>
 
-  <!-- Интерактивный ClickGUI со всеми функциями со скринов -->
   <div class="gui-shell liquid">
     <div class="gui-top">
       <div class="gui-cats">
         <div class="g-cat active" onclick="renderCat('hud',this)">📊 HUD <b>15</b></div>
         <div class="g-cat" onclick="renderCat('world',this)">🌐 Мир <b>19</b></div>
         <div class="g-cat" onclick="renderCat('combat',this)">⚔️ Бой <b>13</b></div>
-        <div class="g-cat" onclick="renderCat('player',this)">👤 Игрок <b>14</b></div>
+        <div class="g-cat" onclick="renderCat('player',this)">👤 Игрок <b>11</b></div>
         <div class="g-cat" onclick="renderCat('ui',this)">🖥️ Интерфейс <b>11</b></div>
       </div>
       <div style="font-size:12px; color:#a5f3fc;">Minecraft 1.21.11 • 0.48 ms</div>
@@ -170,7 +144,7 @@ footer { border-top: 1px solid rgba(185,240,255,0.12); background: #03050a; padd
             <div style="font-size:11px; color:#a5f3fc; margin-top:4px;" id="prevStyle">Аура: Орбиты</div>
           </div>
         </div>
-        <div style="font-size:12px; color:var(--muted); margin-top:16px; text-align:center;">Кликай по карточкам и цветам справа</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:16px; text-align:center;">Кликай по карточкам и режимам справа</div>
       </div>
       <div class="gui-cards" id="guiGrid"></div>
     </div>
@@ -193,12 +167,10 @@ footer { border-top: 1px solid rgba(185,240,255,0.12); background: #03050a; padd
     </div>
   </div>
 </div>
-
-
 <div id="dl" class="page">
   <div class="box liquid">
     <h2 data-ru="Скачать SightVisuals 1.21.11" data-en="Download SightVisuals 1.21.11">Скачать SightVisuals 1.21.11</h2>
-    <p style="color:var(--muted); margin:10px 0 22px;" data-ru="Актуальная сборка со всеми модулями со скриншотов:" data-en="Latest build with all modules:">Актуальная сборка со всеми модулями со скриншотов:</p>
+    <p style="color:var(--muted); margin:10px 0 22px;" data-ru="Актуальная сборка со всеми модулями:" data-en="Latest build with all modules:">Актуальная сборка со всеми модулями:</p>
     <div class="m-card" style="display:flex; justify-content:space-between; align-items:center;"><div><b>SightVisuals Launcher (Windows)</b><div class="m-desc" style="margin:3px 0 0;">Автоустановка • Minecraft 1.21.11 • Free</div></div><button class="pill" onclick="dlFile()">Скачать</button></div>
     <div class="m-card" style="display:flex; justify-content:space-between; align-items:center;"><div><b>SightVisuals Fabric 1.21.11 (.jar)</b><div class="m-desc" style="margin:3px 0 0;">Для папки mods • Free</div></div><button class="pill" onclick="dlFile()">Скачать</button></div>
   </div>
@@ -230,7 +202,7 @@ footer { border-top: 1px solid rgba(185,240,255,0.12); background: #03050a; padd
     <h2 style="color:var(--ice);">🛡️ Админ-панель SightVisuals</h2>
     <p style="color:var(--muted); margin:8px 0 20px;">Управление сайтом, ссылкой на скачивание и тикетами поддержки:</p>
     <label style="font-size:12px; color:#a5f3fc;">Текст верхнего баннера:</label>
-    <input type="text" id="admBanner" value="❄️ SightVisuals 1.21.11 — ледяной Liquid Glass интерфейс и 80+ функций бесплатно">
+    <input type="text" id="admBanner" value="❄️ SightVisuals 1.21.11 — ледяной Liquid Glass интерфейс и 72 функции бесплатно">
     <label style="font-size:12px; color:#a5f3fc;">Прямая ссылка на скачивание клиента (.exe / .jar):</label>
     <input type="text" id="admLink" placeholder="https://...">
     <button class="pill" onclick="saveAdm()">Сохранить настройки</button>
@@ -281,33 +253,83 @@ addEventListener('resize', rs); rs(); dr();
 
 const db = {
   hud: [
-    {t:'Остров (Dynamic Island)', d:'Капля «Ртути» сверху: водяной знак, музыка Windows, таймеры и уведомления', chips:['Только остров','Остров и знак','Ртуть','Чернила'], on:true},
-    {t:'Таймер трапки и динамита', d:'Отсчитывает поставленную незеритовую трапку и фитиль TNT с полосой', chips:['Фитиль','Полоса','Радиус'], on:true},
-    {t:'Перезарядка и Бинды', d:'Кольцо отката тотемов, жемчуга, хорусов и зарядов ветра в инвентаре', chips:['Тотемы','Жемчуг','Заряды ветра'], on:true},
-    {t:'Клавиатура и Броня', d:'Стеклянные клавиши WASD + CPS и карточка прочности брони с процентами', chips:['Стекло','Неон','Проценты'], on:true}
+    {t:'Остров (Dynamic Island)', d:'Капля «Ртути» сверху: водяной знак, музыка Windows, уведомления о функциях', chips:['Только остров','Остров и знак','Ртуть','Чернила'], on:true},
+    {t:'Шторка', d:'Быстрые действия на острове: J или клик в чате — яркость, громкость, плеер, таймеры', chips:['Клавиша J','Плеер','Таймеры'], on:true},
+    {t:'Водяной знак', d:'Капсула вверху экрана: логотип, ник, FPS, пинг и время', chips:['Классик','Сегменты'], on:true},
+    {t:'Цель (TargetHUD)', d:'Карточка того, с кем дерёшься: лицо, здоровье, броня и расстояние', chips:['Всех','Игроков','Числа HP'], on:true},
+    {t:'Броня', d:'Надетая броня и предметы в руках с кольцами прочности', chips:['Слева','Справа','Проценты'], on:true},
+    {t:'Эффекты', d:'Активные эффекты с кольцом оставшегося времени и скрытием ванильных иконок', chips:['Кольцо времени','Скрыть ваниль'], on:true},
+    {t:'Напоминание об эффектах', d:'Плашка под прицелом для эффектов, которые скоро закончатся', chips:['Только баффы','Пульсация'], on:true},
+    {t:'Бинды', d:'Функции на клавишах и включены ли они прямо сейчас', chips:['Клавиши','Включённые'], on:true},
+    {t:'Уведомление о броне', d:'Стеклянная карточка с бронёй, у которой прочность упала ниже порога', chips:['Порог прочности','Значки'], on:true},
+    {t:'Ближайшие игроки', d:'Игроки рядом: лицо, ник, расстояние и стрелка направления', chips:['Карточка','Минимал','Лица'], on:true},
+    {t:'Таймер трапки', d:'Отсчитывает поставленную трапку, когда незеритовая тяпка уходит из инвентаря', chips:['Фитиль','Полоса фитиля'], on:true},
+    {t:'Таймер динамита', d:'Заряженный динамит рядом с живым отсчётом фитиля и радиусом', chips:['Радиус','Полоса фитиля'], on:true},
+    {t:'Перезарядка', d:'Тотемы, жемчуг, яблоки, пузырьки, ракеты, стрелы и заряды ветра с кольцом', chips:['Тотемы','Жемчуг','Заряды ветра'], on:true},
+    {t:'Клавиатура', d:'Твои клавиши движения, пробел и кнопки мыши с кликами в секунду (CPS)', chips:['Стекло','Неон','График кликов'], on:true},
+    {t:'Координаты', d:'X Y Z ровными цифрами, стороны света, градусы, биом, чанк и координаты Незера', chips:['Строка','Блок','Минимал'], on:true}
   ],
   world: [
-    {t:'Атмосфера и Небо', d:'Шейдерные небеса: Лёд, Рассвет, Закат, Неон, Перелив, Космос, Северное сияние', chips:['Лёд','Перелив','Космос','Неон'], on:true},
-    {t:'Контур блока', d:'Шейдер по рёбрам или уголкам блока под прицелом с дыханием и бликом', chips:['Рамка','Уголки','Хром','Голограмма'], on:true},
-    {t:'Падающие звёзды и Кубики', d:'Метеоры с градиентным хвостом в небе и парящие стеклянные кубики вокруг', chips:['Звёзды','Кубики','Частицы'], on:true},
-    {t:'Объёмный туман и Никнеймы', d:'3D-туман у земли и стеклянные таблички ников с хитбоксами по здоровью', chips:['3D-туман','Хитбоксы','Видеть невидимых'], on:true}
+    {t:'Атмосфера', d:'Цвет неба, тумана и света: «Лёд», «Рассвет», «Закат», «Неон»', chips:['Лёд','Рассвет','Закат','Неон'], on:true},
+    {t:'Время суток', d:'Своё время для неба и света, на сервер не влияет', chips:['Своё','Как в жизни'], on:true},
+    {t:'Яркость', d:'Видно в темноте: «Тьму» и «Слепоту» не перекрывает', chips:['Умная','Гамма','Ночное зрение'], on:true},
+    {t:'Контур блока', d:'Блок под прицелом — свет своего шейдера по рёбрам или уголкам с бликом', chips:['Рамка','Уголки','Перелив','Неон'], on:true},
+    {t:'Видеть невидимых', d:'Показывает невидимых игроков и мобов и рисует над каждым мягкое гало акцента', chips:['Игроки','Мобы','Метка-гало'], on:true},
+    {t:'Хитбоксы', d:'Градиентная оболочка вокруг игроков, мобов и животных с цветом по здоровью', chips:['Игроки','Мобы','Грани','Обводка'], on:true},
+    {t:'Броня цели', d:'Ряд стеклянных чипов с бронёй цели и остатком прочности над головой', chips:['Значки предметов','Процент'], on:true},
+    {t:'Метка-пинг', d:'Ставит светящуюся метку туда, куда вы смотрите: пульсирующая волна на земле', chips:['СКМ','Волна на земле','Звук'], on:true},
+    {t:'Падающие звёзды', d:'Метеоры проносятся по ночному небу со светящимся градиентным хвостом', chips:['Только ночью','Свечение'], on:true},
+    {t:'Парящие кубики', d:'Мягкие стеклянные кубики дрейфуют и переливаются вокруг вас', chips:['Свечение','Градиент'], on:true},
+    {t:'Метки-вейпоинты', d:'Светящаяся метка по клавише: имя, дистанция, поднимающийся луч и стрелки у края', chips:['Поднимающийся луч','Стрелки у края'], on:true},
+    {t:'Облачка сообщений', d:'Сообщения из чата всплывают над головой стеклянными облачками и плавно исчезают', chips:['Стеклянный фон','Своё сообщение'], on:true},
+    {t:'Физика предметов', d:'Выброшенные предметы не висят и не крутятся: лежат плашмя, большая стопка — горкой', chips:['Плашмя','Стопка горкой'], on:true},
+    {t:'Частицы мира', d:'Светлячки ночью, пыльца днём, снег по желанию', chips:['Светлячки ночью','Снег','Пыльца днём'], on:true},
+    {t:'Ники (NameTags)', d:'Ник над игроком на стеклянной табличке с цветом команды, HP, бронёй и предметом', chips:['Здоровье','Броня и руки','Пинг'], on:true},
+    {t:'Чистый экран', d:'Убирает огонь на экране, тыкву на голове, тошноту, темноту и туман в лаве/воде', chips:['Огонь','Тыква','Тошнота','Лава/Вода'], on:true},
+    {t:'Погода', d:'Своя погода на шейдерах: Гроза, Затмение, Кровавая луна, Сакура, Звездопад, Пепел', chips:['Ясно','Кровавая луна','Сакура','Звездопад'], on:true},
+    {t:'Небо', d:'Шейдерные небеса: Перелив, Опал, Голограмма, Северное сияние, Космос, Синтвейв', chips:['Перелив','Голограмма','Северное сияние','Космос'], on:true},
+    {t:'Объёмный туман', d:'Настоящий 3D-туман на краю прорисовки вместо плоского: клубится и светится от солнца', chips:['3D-туман','Свечение от солнца'], on:true}
   ],
   combat: [
-    {t:'Эффект убийства', d:'Катсцена на месте победы: Вертолёт, Дрон-камикадзе, НЛО, Чёрная дыра, Молния', chips:['Вертолёт','Чёрная дыра','НЛО','Молния'], on:true},
-    {t:'Метка цели и Радиус удара', d:'Кольцо, Спираль или Созвездие на цели + кольцо дистанции удара на земле', chips:['Кольцо','Спираль','Созвездие'], on:true},
-    {t:'Траектория и Хитмаркер', d:'Неоновая дуга полёта жемчуга, стрел и зелий + хитмаркер и звук крита', chips:['Неон','Пунктир','Ртуть'], on:true},
-    {t:'Тотем и Частицы удара', d:'Счётчик тотемов над головой, золотой взрыв и искры/сердечки при ударе', chips:['Искры','Звёзды','Сердечки'], on:true}
+    {t:'Эффект убийства', d:'Там, где пал противник, катсцена в мире — вертолёт уносит тело, НЛО, чёрная дыра', chips:['Вертолёт','Дрон','НЛО','Чёрная дыра','Молния'], on:true},
+    {t:'Тотем', d:'Сработал тотем — остров скажет, сколько осталось, по краям экрана золотая вспышка', chips:['Вспышка','Счётчик над головой','Золотой взрыв'], on:true},
+    {t:'Прицел', d:'Свой прицел: форма, цвет, размер; раскрывается, пока удар не готов', chips:['Крест','Точка','Крест и точка','Кольцо'], on:true},
+    {t:'Хитмаркер', d:'Попадание, которое подтвердил сервер — у прицела разлетаются четыре чёрточки', chips:['Белый','Лёд','Золото','Мята'], on:true},
+    {t:'Траектория', d:'Куда полетит то, что в руке: лук, арбалет, трезубец, жемчуг, зелье, пузырёк опыта', chips:['Неон','Пунктир','Ртуть'], on:true},
+    {t:'Метка цели', d:'Знак на том, кого бьёшь: за стенами не виден', chips:['Кольцо','Скобы','Души','Созвездие','Спираль'], on:true},
+    {t:'Радиус удара', d:'Кольцо на земле по дистанции удара: зелёное, когда игрок внутри', chips:['Бегущий блик','Кольцо вокруг других'], on:true},
+    {t:'Счётчик попаданий', d:'Стеклянная плашка над игроком: попадания, взмахи в радиусе и точность', chips:['Плашка над собой','Статистика'], on:true},
+    {t:'Пузыри удара', d:'Расходящаяся волна акцента ровно в точке попадания', chips:['Вспышка в центре'], on:true},
+    {t:'Цвет удара', d:'Своя вспышка на существах при уроне вместо красной', chips:['Свой цвет','Сила'], on:true},
+    {t:'Частицы удара', d:'Вспышка частиц, когда сервер засчитал твой удар', chips:['Искры','Разлом','Звёзды','Сердечки','Ртуть'], on:true},
+    {t:'Звук удара', d:'Свой звук, когда удар засчитан: стеклянный «тинь», глухой удар, капля или электро', chips:['Стекло','Удар','Капля','Электро'], on:true},
+    {t:'Светлячки', d:'Стайка светящихся точек кружит вокруг цели после удара и плавно гаснет', chips:['Лететь за целью','Свечение'], on:true}
   ],
   player: [
-    {t:'Шейдер рук', d:'Рука от первого лица на шейдере: Хром, Неон, Перелив, Галактика, Золото, Код', chips:['Хром','Перелив','Неон','Код'], on:true},
-    {t:'Аура вокруг игрока', d:'Светящиеся элементы вокруг тебя: Орбиты, Огоньки, Клинки, Разряды, Планеты', chips:['Орбиты','Клинки','Разряды','Планеты'], on:true},
-    {t:'Анимация удара и Свап', d:'Плавный взмах, быстрый свап элитр, тотема, жемчуга и заряда ветра по клавише', chips:['Плавный','Вихрь','Свап элитр'], on:true},
-    {t:'Свободный обзор и Зум', d:'Осмотр камерой на 360° (FreeLook), плавный зум колесом и размытие движения', chips:['FreeLook','Motion Blur','4:3'], on:true}
+    {t:'Руки', d:'Положение и размер рук от первого лица', chips:['Классика','Компакт','Низко','Широко'], on:true},
+    {t:'Шейдер рук', d:'Рука от первого лица на своём шейдере: хром, неон, голограмма, перелив, лава, код', chips:['Хром','Неон','Перелив','Галактика','Код'], on:true},
+    {t:'Аура', d:'Свет вокруг тебя со стороны: орбиты, огоньки, спираль, пламя, разряды молний, клинки', chips:['Орбиты','Огоньки','Спираль','Клинки','Планеты'], on:true},
+    {t:'Анимация удара', d:'Свой взмах мечом и инструментами; удар быстрее не становится', chips:['Плавный','Рубящий','Выпад','Вихрь'], on:true},
+    {t:'Зум', d:'Удерживай C — мир плавно приближается, колесо меняет силу', chips:['Клавиша C','Колесо меняет силу'], on:true},
+    {t:'Свап элитр', d:'Меняет элитры и нагрудник по клавише с автозакрытием инвентаря', chips:['Закрывать инвентарь'], on:true},
+    {t:'Свап в оффхенд (ФТ/Тотем)', d:'Меняет тотем, голову (сферу), щит или золотое яблоко в оффхенд по клавише', chips:['Тотем','Голова (сфера)','Щит','Чарка'], on:true},
+    {t:'Размытие движения', d:'Мир смазывается по движению камеры, руки остаются чёткими (Motion Blur)', chips:['Камера','След'], on:true},
+    {t:'Растяжение', d:'Мир рисуется в другом соотношении сторон — как растяг 4:3; интерфейс не трогается', chips:['4:3','5:4','16:10','3:2'], on:true},
+    {t:'Свободный обзор', d:'Держи клавишу — камера облетает тебя, ты смотришь куда смотрел (FreeLook)', chips:['Плавный возврат'], on:true},
+    {t:'Быстрый свап', d:'Быстрое переключение хотбара на жемчуг, заряд ветра, золотое яблоко или тотем', chips:['Жемчуг','Заряд ветра','Золотое яблоко','Тотем'], on:true}
   ],
   ui: [
-    {t:'Хотбар и Инвентарь', d:'Стеклянная полка «Ртути» снизу и размытый фон за инвентарём с подсветкой ячеек', chips:['Стекло','Минимал','Размытие'], on:true},
-    {t:'Чат и Таб', d:'Стеклянный чат с подсветкой упоминаний и список игроков под островом с пингом', chips:['Стекло','Дым','Под островом'], on:true},
-    {t:'Главное меню и Боссбар', d:'Космический фон с параллаксом, кастомный экран загрузки и стеклянный боссбар', chips:['Космос','Параллакс','Ртуть'], on:true}
+    {t:'Команды чата', d:'Строки с точкой — команды SightVisuals, на сервер не уходят: .help, .bind, .cfg, .toggle', chips:['.help','.bind','.cfg','.toggle'], on:true},
+    {t:'Главное меню', d:'«Играть» и «Продолжить», персонаж и космос вместо ванильного меню', chips:['Космос','Последний кадр','Ванильный','Параллакс'], on:true},
+    {t:'Экран загрузки', d:'Свой экран загрузки на шейдерах вместо экрана Mojang', chips:['Шейдерный фон'], on:true},
+    {t:'Хотбар', d:'Стеклянная полка у нижнего края: ячейку выделяет капля «Ртути», прочность — кольцами', chips:['Стекло','Минимал','Номера ячеек'], on:true},
+    {t:'Табло (Scoreboard)', d:'Табло сервера на стекле у правого края: подсвеченный заголовок, можно двигать', chips:['Акцентом','Как на сервере','Скрыть'], on:true},
+    {t:'Таб (Tab)', d:'Список игроков на стекле под островом: головы, пинг полосками и в мс, очки, шапка', chips:['Как на сервере','По имени','По пингу'], on:true},
+    {t:'Чат', d:'Одно стекло под сообщениями вместо серых полос: новые выезжают снизу, упоминания золотом', chips:['Стекло','Дым','Без фона'], on:true},
+    {t:'Инвентарь', d:'Мир за инвентарём и сундуками размыт и подсвечен темой, окно мягко вырастает', chips:['Размытие','Плавное открытие','Свет ячейки'], on:true},
+    {t:'Подсветка зелий', d:'Мягкая заливка под зельями и стрелами с эффектами: зелёная для баффов, красная для дебаффов', chips:['Бафф/Дебафф','Цвет эффекта','Квадрат','Круг'], on:true},
+    {t:'Боссбар', d:'Полосы боссов из жидкого стекла цвета босса со «следом» урона; уходят под остров', chips:['Процент','Рисунки сервера'], on:true},
+    {t:'Предпросмотр шалкера', d:'При наведении на шалкер в любом контейнере у курсора открывается стеклянная панель', chips:['Стеклянный фон','Количество в стаке'], on:true}
   ]
 };
 
@@ -342,7 +364,6 @@ function setLang(l) {
   document.querySelectorAll('[data-ru]').forEach(el => { el.innerText = el.getAttribute('data-' + l); });
   sync();
 }
-
 function go(id) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
@@ -407,6 +428,3 @@ sync();
 </script>
 </body>
 </html>
-
-
-

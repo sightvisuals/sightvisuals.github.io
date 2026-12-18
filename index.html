@@ -3,223 +3,250 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SightVisuals — Бесплатные визуалы для Minecraft 1.21.11</title>
+<title>SightVisuals 1.21.11 — Liquid Glass Visuals</title>
 <style>
-:root { --bg: #06070c; --glass: rgba(18, 21, 34, 0.55); --border: rgba(255, 255, 255, 0.12); --muted: #8e96aa; --accent: #5865f2; }
+:root {
+  --bg: #05080f;
+  --ice: #5ce1e6;
+  --ice-glow: rgba(92, 225, 230, 0.35);
+  --glass-bg: linear-gradient(145deg, rgba(255,255,255,0.09) 0%, rgba(140,210,235,0.03) 50%, rgba(255,255,255,0.01) 100%);
+  --glass-border: rgba(185, 240, 255, 0.22);
+  --muted: #8fa3b8;
+}
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
-body { background: var(--bg); color: #fff; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+body { background: radial-gradient(circle at 50% -10%, #0d2238 0%, #05080f 55%); color: #fff; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
 #snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
 
-/* Эффект Liquid Glass */
+/* Настоящий ледяной Liquid Glass */
 .liquid {
-  background: linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.02));
-  backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgba(255,255,255,0.14);
-  box-shadow: 0 20px 50px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.22);
+  background: var(--glass-bg);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 -1px 1px rgba(92, 225, 230, 0.12);
 }
 
-.banner { background: linear-gradient(90deg, #323996, #5741e5, #323996); padding: 9px; text-align: center; font-size: 13px; position: relative; z-index: 60; }
-.banner button { background: #fff; color: #000; border: none; padding: 3px 12px; border-radius: 99px; font-weight: 700; margin-left: 10px; cursor: pointer; }
+.banner { background: linear-gradient(90deg, rgba(14,116,144,0.85), rgba(6,182,212,0.85), rgba(14,116,144,0.85)); backdrop-filter: blur(12px); padding: 9px; text-align: center; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.18); position: relative; z-index: 60; }
+.banner button { background: #fff; color: #04121c; border: none; padding: 3px 13px; border-radius: 99px; font-weight: 700; margin-left: 10px; cursor: pointer; }
 
-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 8%; border-bottom: 1px solid rgba(255,255,255,0.08); background: rgba(6,7,12,0.65); backdrop-filter: blur(20px); position: sticky; top: 0; z-index: 50; }
-.logo { font-size: 19px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 9px; }
-.logo-mark { width: 26px; height: 26px; border-radius: 7px; background: #fff; color: #000; display: grid; place-items: center; font-weight: 900; }
-nav { display: flex; gap: 26px; align-items: center; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 15px 7%; border-bottom: 1px solid rgba(185,240,255,0.12); background: rgba(5,8,15,0.65); backdrop-filter: blur(24px); position: sticky; top: 0; z-index: 50; }
+.logo { font-size: 19px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 10px; letter-spacing: -0.3px; }
+.logo-mark { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #a5f3fc, #38bdf8); color: #04121c; display: grid; place-items: center; font-weight: 900; box-shadow: 0 0 16px var(--ice-glow); }
+nav { display: flex; gap: 24px; align-items: center; }
 nav a { color: var(--muted); cursor: pointer; font-size: 14px; font-weight: 500; transition: 0.2s; }
-nav a:hover, nav a.active { color: #fff; }
-.head-right { display: flex; align-items: center; gap: 12px; }
+nav a:hover, nav a.active { color: #fff; text-shadow: 0 0 12px rgba(255,255,255,0.4); }
+.head-right { display: flex; align-items: center; gap: 10px; }
+.lang-switch { display: flex; padding: 3px; border-radius: 99px; }
+.lang-btn { background: transparent; border: none; color: var(--muted); padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.lang-btn.active { background: var(--ice); color: #04121c; box-shadow: 0 0 12px var(--ice-glow); }
 .icon-btn { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #cbd5e1; text-decoration: none; transition: 0.2s; }
-.icon-btn:hover { background: rgba(255,255,255,0.1); color: #fff; transform: translateY(-1px); }
+.icon-btn:hover { transform: translateY(-2px); border-color: var(--ice); color: #fff; }
 
-.pill { background: #fff; color: #000; border: none; padding: 9px 22px; border-radius: 99px; font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.2s; }
-.pill:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255,255,255,0.2); }
-.pill-glass { background: rgba(255,255,255,0.07); color: #fff; border: 1px solid rgba(255,255,255,0.14); padding: 12px 26px; border-radius: 99px; font-weight: 500; cursor: pointer; backdrop-filter: blur(12px); transition: 0.2s; }
-.pill-glass:hover { background: rgba(255,255,255,0.14); }
+.pill { background: linear-gradient(135deg, #ffffff, #cffafe); color: #04121c; border: none; padding: 9px 22px; border-radius: 99px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 20px rgba(92,225,230,0.25); }
+.pill:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(92,225,230,0.45); }
+.pill-glass { background: rgba(255,255,255,0.06); color: #fff; border: 1px solid var(--glass-border); padding: 11px 24px; border-radius: 99px; font-weight: 500; cursor: pointer; backdrop-filter: blur(14px); transition: 0.2s; }
+.pill-glass:hover { background: rgba(255,255,255,0.14); border-color: var(--ice); }
 
 .page { display: none; flex: 1; position: relative; z-index: 2; }
 .page.active { display: block; }
-
-.hero { text-align: center; max-width: 800px; margin: 60px auto 50px; padding: 0 20px; position: relative; }
-.hero-glow { position: absolute; top: 30%; left: 50%; transform: translate(-50%,-50%); width: 520px; height: 240px; background: radial-gradient(circle, rgba(88,101,242,0.32), transparent 70%); z-index: -1; pointer-events: none; }
-.badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 99px; font-size: 12px; color: #dbeafe; margin-bottom: 22px; }
-.dot { width: 7px; height: 7px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 8px #22c55e; }
-.hero h1 { font-size: 54px; line-height: 1.08; margin-bottom: 18px; letter-spacing: -1.5px; font-weight: 800; }
-.hero p { color: var(--muted); font-size: 17px; margin-bottom: 30px; line-height: 1.55; }
-
-/* ClickGUI окно */
-.gui { max-width: 880px; margin: 0 auto 80px; border-radius: 20px; display: grid; grid-template-columns: 220px 1fr; overflow: hidden; }
-.gui-side { background: rgba(8,10,16,0.75); padding: 20px 14px; border-right: 1px solid rgba(255,255,255,0.08); }
-.gui-tab { padding: 10px 12px; border-radius: 10px; color: var(--muted); cursor: pointer; font-size: 14px; margin-bottom: 5px; transition: 0.15s; }
-.gui-tab:hover { background: rgba(255,255,255,0.05); color: #fff; }
-.gui-tab.active { background: rgba(99,102,241,0.22); color: #fff; font-weight: 600; border: 1px solid rgba(99,102,241,0.35); }
-.gui-body { padding: 24px; }
-.mod { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; margin-bottom: 10px; }
-.mod small { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
-.sw { position: relative; width: 42px; height: 24px; display: inline-block; cursor: pointer; }
-.sw input { opacity: 0; width: 0; height: 0; }
-.sl { position: absolute; inset: 0; background: #232738; border-radius: 99px; transition: 0.25s; }
-.sl:before { content: ''; position: absolute; width: 18px; height: 18px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.25s; }
-input:checked + .sl { background: #7c3aed; box-shadow: 0 0 12px rgba(124,58,237,0.7); }
-input:checked + .sl:before { transform: translateX(18px); }
+.hero { text-align: center; max-width: 820px; margin: 55px auto 45px; padding: 0 20px; position: relative; }
+.badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 15px; border-radius: 99px; font-size: 12px; color: #cffafe; margin-bottom: 20px; }
+.dot { width: 7px; height: 7px; background: var(--ice); border-radius: 50%; box-shadow: 0 0 10px var(--ice); }
+.hero h1 { font-size: 54px; line-height: 1.08; margin-bottom: 18px; letter-spacing: -1.5px; font-weight: 800; background: linear-gradient(180deg, #fff 30%, #a5f3fc 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { color: var(--muted); font-size: 17px; margin-bottom: 28px; line-height: 1.55; }
 </style>
 
+
 <style>
-/* FAQ */
-.faq-wrap { max-width: 780px; margin: 0 auto 85px; padding: 0 20px; }
-.sec-title { text-align: center; font-size: 32px; font-weight: 700; margin-bottom: 32px; letter-spacing: -0.5px; }
-.faq-item { border-radius: 14px; margin-bottom: 12px; overflow: hidden; }
-.faq-q { padding: 18px 22px; font-weight: 600; font-size: 15px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+/* Точная копия твоего ClickGUI */
+.gui-shell { max-width: 1060px; margin: 0 auto 85px; border-radius: 22px; overflow: hidden; }
+.gui-top { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-bottom: 1px solid rgba(185,240,255,0.14); background: rgba(4,8,16,0.65); flex-wrap: wrap; gap: 10px; }
+.gui-cats { display: flex; gap: 6px; flex-wrap: wrap; }
+.g-cat { padding: 7px 13px; border-radius: 10px; font-size: 13px; color: var(--muted); cursor: pointer; display: flex; align-items: center; gap: 6px; transition: 0.15s; border: 1px solid transparent; }
+.g-cat:hover { color: #fff; background: rgba(255,255,255,0.05); }
+.g-cat.active { background: rgba(92,225,230,0.16); color: #fff; border-color: rgba(92,225,230,0.4); font-weight: 600; box-shadow: inset 0 1px 0 rgba(255,255,255,0.2); }
+.g-cat b { font-size: 11px; background: rgba(255,255,255,0.1); padding: 1px 6px; border-radius: 6px; }
+.gui-body { display: grid; grid-template-columns: 230px 1fr; min-height: 440px; }
+.gui-preview { border-right: 1px solid rgba(185,240,255,0.12); padding: 24px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 60%, rgba(92,225,230,0.12), transparent 70%); position: relative; }
+.mc-rings { width: 130px; height: 130px; border-radius: 50%; border: 2px solid var(--ice); box-shadow: 0 0 25px var(--ice-glow), inset 0 0 20px var(--ice-glow); display: grid; place-items: center; position: relative; animation: pulseRing 3s infinite ease-in-out; }
+@keyframes pulseRing { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.gui-cards { padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; align-content: start; }
+.m-card { background: rgba(9, 14, 24, 0.72); border: 1px solid rgba(185,240,255,0.14); border-radius: 14px; padding: 15px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.14); }
+.m-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 700; font-size: 14px; }
+.m-desc { font-size: 11.5px; color: var(--muted); line-height: 1.4; margin-bottom: 12px; }
+.m-chips { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
+.chip { font-size: 11px; padding: 4px 9px; border-radius: 7px; background: rgba(255,255,255,0.06); color: #cbd5e1; cursor: pointer; }
+.chip.on { background: var(--ice); color: #04121c; font-weight: 700; box-shadow: 0 0 10px var(--ice-glow); }
+.m-dots { display: flex; gap: 6px; margin-top: 8px; }
+.cdot { width: 14px; height: 14px; border-radius: 50%; cursor: pointer; border: 1px solid rgba(255,255,255,0.4); }
+
+.sw { position: relative; width: 38px; height: 21px; display: inline-block; cursor: pointer; }
+.sw input { opacity: 0; width: 0; height: 0; }
+.sl { position: absolute; inset: 0; background: #1e293b; border-radius: 99px; transition: 0.2s; }
+.sl:before { content: ''; position: absolute; width: 15px; height: 15px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
+input:checked + .sl { background: var(--ice); box-shadow: 0 0 12px var(--ice-glow); }
+input:checked + .sl:before { transform: translateX(17px); background: #04121c; }
+
+/* FAQ + CTA + Футер */
+.faq-wrap { max-width: 800px; margin: 0 auto 85px; padding: 0 20px; }
+.sec-title { text-align: center; font-size: 32px; font-weight: 800; margin-bottom: 30px; }
+.faq-item { border-radius: 15px; margin-bottom: 12px; cursor: pointer; }
+.faq-q { padding: 18px 22px; font-weight: 600; font-size: 15px; display: flex; justify-content: space-between; }
 .faq-a { padding: 0 22px 18px; color: var(--muted); font-size: 14px; line-height: 1.55; display: none; }
 .faq-item.open .faq-a { display: block; }
 
-/* Синий блок как на 2 скрине */
-.cta-wrap { max-width: 960px; margin: 0 auto 90px; padding: 0 20px; }
-.cta-banner {
-  border-radius: 24px; padding: 60px 30px; text-align: center; position: relative; overflow: hidden;
-  background: radial-gradient(circle at 50% 0%, #2563eb 0%, #1d4ed8 35%, #0c1942 85%, #070d24 100%);
-  border: 1px solid rgba(147, 197, 253, 0.28);
-  box-shadow: 0 25px 70px rgba(29, 78, 216, 0.35), inset 0 1px 0 rgba(255,255,255,0.3);
-}
-.cta-sub { font-size: 12px; color: #bfdbfe; margin-bottom: 12px; opacity: 0.9; }
-.cta-banner h2 { font-size: 40px; font-weight: 800; margin-bottom: 14px; letter-spacing: -1px; }
-.cta-banner p { color: #dbeafe; font-size: 15px; max-width: 540px; margin: 0 auto 28px; line-height: 1.55; opacity: 0.85; }
-.cta-checks { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; margin-top: 24px; font-size: 12px; color: #bfdbfe; }
+.cta-wrap { max-width: 980px; margin: 0 auto 85px; padding: 0 20px; }
+.cta-banner { border-radius: 24px; padding: 58px 28px; text-align: center; background: radial-gradient(circle at 50% 0%, #0ea5e9 0%, #0369a1 40%, #08182e 90%); border: 1px solid rgba(165,243,252,0.35); box-shadow: 0 25px 70px rgba(14,165,233,0.28), inset 0 1px 0 rgba(255,255,255,0.4); }
+.cta-banner h2 { font-size: 38px; font-weight: 800; margin: 10px 0 14px; }
+.cta-checks { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 22px; font-size: 12px; color: #cffafe; }
 
-/* Контейнеры страниц */
-.box { max-width: 620px; margin: 50px auto 80px; padding: 34px; border-radius: 20px; }
-input, textarea, select { width: 100%; padding: 12px 14px; margin-bottom: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(6,7,12,0.75); color: #fff; font-size: 14px; }
-.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(10px); justify-content: center; align-items: center; z-index: 100; }
+.box { max-width: 650px; margin: 50px auto 80px; padding: 34px; border-radius: 22px; }
+input, textarea, select { width: 100%; padding: 12px 14px; margin-bottom: 12px; border-radius: 10px; border: 1px solid rgba(185,240,255,0.18); background: rgba(5,8,15,0.75); color: #fff; font-size: 14px; }
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(12px); justify-content: center; align-items: center; z-index: 100; }
 .modal.open { display: flex; }
 .modal-box { padding: 30px; border-radius: 20px; width: 90%; max-width: 380px; }
 
-/* Футер как на 2 скрине */
-footer { border-top: 1px solid rgba(255,255,255,0.08); background: #05060a; padding: 60px 8% 40px; position: relative; z-index: 2; }
-.foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; max-width: 1100px; margin: 0 auto; }
-.foot-brand h3 { font-size: 24px; font-weight: 800; line-height: 1.2; margin-bottom: 14px; }
-.foot-stats { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
-.foot-stats b { color: #4ade80; }
-.foot-col h4 { font-size: 13px; color: #fff; margin-bottom: 14px; }
+footer { border-top: 1px solid rgba(185,240,255,0.12); background: #03050a; padding: 55px 8% 40px; position: relative; z-index: 2; }
+.foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 36px; max-width: 1100px; margin: 0 auto; }
+.foot-col h4 { font-size: 13px; margin-bottom: 14px; color: #fff; }
 .foot-col a { display: block; color: var(--muted); font-size: 13px; margin-bottom: 9px; cursor: pointer; text-decoration: none; }
-.foot-col a:hover { color: #fff; }
-@media (max-width: 820px) { .gui, .foot-grid { grid-template-columns: 1fr; } nav { display: none; } .hero h1 { font-size: 36px; } }
+.foot-col a:hover { color: var(--ice); }
+@media (max-width: 820px) { .gui-body, .foot-grid { grid-template-columns: 1fr; } nav { display: none; } .hero h1 { font-size: 36px; } }
 </style>
 </head>
-  <body>
+
+
+<body>
 <canvas id="snow"></canvas>
 
-<div class="banner">❄️ Зимнее обновление SightVisuals 1.21.11 — полностью бесплатно <button onclick="go('dl')">Скачать →</button></div>
+<div class="banner"><span id="bannerTxt" data-ru="❄️ SightVisuals 1.21.11 — ледяной Liquid Glass интерфейс и 80+ функций бесплатно" data-en="❄️ SightVisuals 1.21.11 — icy Liquid Glass UI & 80+ features for free">❄️ SightVisuals 1.21.11 — ледяной Liquid Glass интерфейс и 80+ функций бесплатно</span> <button onclick="go('dl')" data-ru="Скачать →" data-en="Download →">Скачать →</button></div>
 
 <header>
   <div class="logo" onclick="go('home')"><div class="logo-mark">S</div><span>SightVisuals</span></div>
   <nav>
-    <a onclick="go('home')" id="n-home" class="active">Главная</a>
-    <a onclick="go('dl')" id="n-dl">Скачать</a>
-    <a onclick="go('sup')" id="n-sup">Техподдержка</a>
-    <a onclick="go('cab')" id="n-cab" style="display:none">Кабинет</a>
+    <a onclick="go('home')" id="n-home" class="active" data-ru="Главная" data-en="Home">Главная</a>
+    <a onclick="go('dl')" id="n-dl" data-ru="Скачать" data-en="Download">Скачать</a>
+    <a onclick="go('sup')" id="n-sup" data-ru="Техподдержка" data-en="Support">Техподдержка</a>
+    <a onclick="go('cab')" id="n-cab" style="display:none" data-ru="Кабинет" data-en="Account">Кабинет</a>
+    <a onclick="go('adm')" id="n-adm" style="display:none; color:var(--ice);" data-ru="Админка" data-en="Admin">Админка</a>
   </nav>
   <div class="head-right">
-    <a href="#" class="icon-btn liquid" title="Discord">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
-    </a>
-    <a href="#" class="icon-btn liquid" title="Telegram">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-    </a>
+    <div class="lang-switch liquid">
+      <button class="lang-btn active" id="l-ru" onclick="setLang('ru')">RU</button>
+      <button class="lang-btn" id="l-en" onclick="setLang('en')">EN</button>
+    </div>
+    <a href="#" class="icon-btn liquid" title="Discord"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg></a>
+    <a href="#" class="icon-btn liquid" title="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
     <button class="pill" id="authBtn" onclick="openAuth()">Войти</button>
   </div>
 </header>
 
 <div id="home" class="page active">
   <div class="hero">
-    <div class="hero-glow"></div>
-    <div class="badge liquid"><span class="dot"></span> Поддержка Minecraft 1.21.11 • Бесплатно навсегда</div>
-    <h1>Лучшие визуалы<br>для твоего Minecraft.</h1>
-    <p>Красивые визуалы, высокий FPS и плавные анимации для версии 1.21.11 — полностью бесплатно для тех, кто хочет побеждать.</p>
-    <button class="pill" style="padding:13px 28px; font-size:15px;" onclick="go('dl')">Скачать бесплатно →</button>
-    <button class="pill-glass" onclick="go('sup')">Техподдержка</button>
+    <div class="badge liquid"><span class="dot"></span> <span data-ru="Minecraft 1.21.11 • Шейдеры рук, Остров и 80+ модулей" data-en="Minecraft 1.21.11 • Hand Shaders, Dynamic Island & 80+ Modules">Minecraft 1.21.11 • Шейдеры рук, Остров и 80+ модулей</span></div>
+    <h1 data-ru="Лучшие визуалы для твоего Minecraft." data-en="The best visuals for your Minecraft.">Лучшие визуалы для твоего Minecraft.</h1>
+    <p data-ru="Стеклянный интерфейс «Ртуть», шейдеры рук, анимации убийств и буст FPS на версии 1.21.11 — полностью бесплатно." data-en="Liquid Glass UI, hand shaders, kill effects and FPS boost for 1.21.11 — completely free forever.">Стеклянный интерфейс «Ртуть», шейдеры рук, анимации убийств и буст FPS на версии 1.21.11 — полностью бесплатно.</p>
+    <button class="pill" style="padding:13px 28px; font-size:15px;" onclick="go('dl')" data-ru="Скачать бесплатно →" data-en="Download Free →">Скачать бесплатно →</button>
+    <button class="pill-glass" onclick="go('sup')" data-ru="Техподдержка" data-en="Support">Техподдержка</button>
   </div>
 
-  <div class="gui liquid">
-    <div class="gui-side">
-      <div style="font-weight:700; margin-bottom:14px; padding-left:6px;">✦ SightVisuals</div>
-      <div class="gui-tab active" onclick="tab('world',this)">🌍 Мир и Небо</div>
-      <div class="gui-tab" onclick="tab('vis',this)">✨ Визуалы</div>
-      <div class="gui-tab" onclick="tab('fps',this)">⚡ FPS Boost</div>
+  <!-- Интерактивный ClickGUI со всеми функциями со скринов -->
+  <div class="gui-shell liquid">
+    <div class="gui-top">
+      <div class="gui-cats">
+        <div class="g-cat active" onclick="renderCat('hud',this)">📊 HUD <b>15</b></div>
+        <div class="g-cat" onclick="renderCat('world',this)">🌐 Мир <b>19</b></div>
+        <div class="g-cat" onclick="renderCat('combat',this)">⚔️ Бой <b>13</b></div>
+        <div class="g-cat" onclick="renderCat('player',this)">👤 Игрок <b>14</b></div>
+        <div class="g-cat" onclick="renderCat('ui',this)">🖥️ Интерфейс <b>11</b></div>
+      </div>
+      <div style="font-size:12px; color:#a5f3fc;">Minecraft 1.21.11 • 0.48 ms</div>
     </div>
     <div class="gui-body">
-      <div style="font-size:13px; color:var(--muted); margin-bottom:14px;">Визуалы / <b style="color:#fff" id="bTitle">Мир и Небо</b> (Minecraft 1.21.11)</div>
-      <div id="guiList"></div>
+      <div class="gui-preview">
+        <div class="mc-rings">
+          <div style="text-align:center;">
+            <div style="font-size:32px;">🧊</div>
+            <div style="font-size:11px; color:#a5f3fc; margin-top:4px;" id="prevStyle">Аура: Орбиты</div>
+          </div>
+        </div>
+        <div style="font-size:12px; color:var(--muted); margin-top:16px; text-align:center;">Кликай по карточкам и цветам справа</div>
+      </div>
+      <div class="gui-cards" id="guiGrid"></div>
     </div>
   </div>
 
   <div class="faq-wrap">
-    <h2 class="sec-title">Частые вопросы (FAQ)</h2>
-    <div class="faq-item liquid" onclick="this.classList.toggle('open')">
-      <div class="faq-q"><span>SightVisuals действительно бесплатный?</span><span>+</span></div>
-      <div class="faq-a">Да, все функции клиента, косметика и визуалы доступны на 100% бесплатно без скрытых подписок и привязки по HWID.</div>
-    </div>
-    <div class="faq-item liquid" onclick="this.classList.toggle('open')">
-      <div class="faq-q"><span>На какой версии Minecraft работает клиент?</span><span>+</span></div>
-      <div class="faq-a">Актуальная сборка оптимизирована под Minecraft 1.21.11 (Fabric / собственный лаунчер).</div>
-    </div>
-    <div class="faq-item liquid" onclick="this.classList.toggle('open')">
-      <div class="faq-q"><span>Не забанят ли за визуалы на серверах?</span><span>+</span></div>
-      <div class="faq-a">Нет, SightVisuals содержит исключительно визуальные улучшения и не даёт запрещённого преимущества в PvP, поэтому разрешён на всех популярных серверах.</div>
-    </div>
+    <h2 class="sec-title" data-ru="Частые вопросы (FAQ)" data-en="Frequently Asked Questions">Частые вопросы (FAQ)</h2>
+    <div class="faq-item liquid" onclick="this.classList.toggle('open')"><div class="faq-q"><span data-ru="SightVisuals 1.21.11 полностью бесплатный?" data-en="Is SightVisuals 1.21.11 completely free?">SightVisuals 1.21.11 полностью бесплатный?</span><span>+</span></div><div class="faq-a" data-ru="Да! Все шейдеры рук (Хром, Неон, Перелив, Код), Остров HUD и эффекты убийств доступны бесплатно без ключей." data-en="Yes! All hand shaders (Chrome, Neon, Iridescent, Matrix), Dynamic Island HUD and kill effects are 100% free.">Да! Все шейдеры рук (Хром, Неон, Перелив, Код), Остров HUD и эффекты убийств доступны бесплатно без ключей.</div></div>
+    <div class="faq-item liquid" onclick="this.classList.toggle('open')"><div class="faq-q"><span data-ru="Какие функции есть в клиенте?" data-en="What features are included?">Какие функции есть в клиенте?</span><span>+</span></div><div class="faq-a" data-ru="Остров (капля как Dynamic Island), Шейдеры рук и контура блоков, Эффекты убийств (Вертолёт, Чёрная дыра, НЛО), Таймер трапки и динамита, Свап элитр и тотема." data-en="Dynamic Island HUD, Hand & Block Shaders, Kill Effects (Helicopter, Black Hole, UFO), Trap & TNT Timers, Elytra & Totem Auto-Swap.">Остров (капля как Dynamic Island), Шейдеры рук и контура блоков, Эффекты убийств (Вертолёт, Чёрная дыра, НЛО), Таймер трапки и динамита, Свап элитр и тотема.</div></div>
+    <div class="faq-item liquid" onclick="this.classList.toggle('open')"><div class="faq-q"><span data-ru="Разрешён ли клиент на серверах?" data-en="Is it allowed on servers?">Разрешён ли клиент на серверах?</span><span>+</span></div><div class="faq-a" data-ru="Да, клиент содержит только визуальные улучшения, таймеры и оптимизацию FPS для 1.21.11." data-en="Yes, it only contains visual enhancements, HUD timers and FPS optimizations for 1.21.11.">Да, клиент содержит только визуальные улучшения, таймеры и оптимизацию FPS для 1.21.11.</div></div>
   </div>
 
   <div class="cta-wrap">
     <div class="cta-banner">
-      <div class="cta-sub">Бесплатно навсегда. Без подписок и ключей.</div>
-      <h2>Прокачай свой Minecraft</h2>
-      <p>Скачай SightVisuals для 1.21.11 и получи высокий FPS, множество визуальных функций, косметику и плавные анимации.</p>
-      <button class="pill" style="padding:13px 28px;" onclick="go('dl')">Скачать бесплатно</button>
-      <button class="pill-glass" style="margin-left:10px;" onclick="go('sup')">Задать вопрос</button>
-      <div class="cta-checks">
-        <span>✓ Бесплатная версия навсегда</span>
-        <span>✓ Топ-фичи без доната</span>
-        <span>✓ Поддержка 24/7</span>
-      </div>
+      <div style="font-size:12px; color:#cffafe;" data-ru="Бесплатно навсегда. Без подписок и ключей." data-en="Free forever. No subscriptions or keys.">Бесплатно навсегда. Без подписок и ключей.</div>
+      <h2 data-ru="Прокачай свой Minecraft 1.21.11" data-en="Upgrade your Minecraft 1.21.11">Прокачай свой Minecraft 1.21.11</h2>
+      <p style="color:#e0f2fe; max-width:540px; margin:0 auto 24px; font-size:15px;" data-ru="Скачай SightVisuals и получи Liquid Glass интерфейс, шейдеры рук, остров уведомлений и высокий FPS." data-en="Download SightVisuals and get Liquid Glass UI, hand shaders, notification island and high FPS.">Скачай SightVisuals и получи Liquid Glass интерфейс, шейдеры рук, остров уведомлений и высокий FPS.</p>
+      <button class="pill" style="padding:13px 28px;" onclick="go('dl')" data-ru="Скачать бесплатно" data-en="Download Free">Скачать бесплатно</button>
+      <div class="cta-checks"><span>✓ 100% Free 1.21.11</span><span>✓ Liquid Glass UI</span><span>✓ Поддержка 24/7</span></div>
     </div>
   </div>
 </div>
-    <div id="dl" class="page">
+
+
+<div id="dl" class="page">
   <div class="box liquid">
-    <h2>Скачать SightVisuals 1.21.11</h2>
-    <p style="color:var(--muted); margin:10px 0 22px;">Выбери подходящий способ установки для своей системы:</p>
-    <div class="mod"><div><b>SightVisuals Launcher (Windows)</b><small>Автоустановка • Minecraft 1.21.11 • Бесплатно</small></div><button class="pill" onclick="alert('Вставь сюда прямую ссылку на свой файл!')">Скачать</button></div>
-    <div class="mod"><div><b>SightVisuals Mod (.jar Fabric 1.21.11)</b><small>Для ручной установки в папку mods • Бесплатно</small></div><button class="pill" onclick="alert('Вставь сюда прямую ссылку на свой файл!')">Скачать</button></div>
+    <h2 data-ru="Скачать SightVisuals 1.21.11" data-en="Download SightVisuals 1.21.11">Скачать SightVisuals 1.21.11</h2>
+    <p style="color:var(--muted); margin:10px 0 22px;" data-ru="Актуальная сборка со всеми модулями со скриншотов:" data-en="Latest build with all modules:">Актуальная сборка со всеми модулями со скриншотов:</p>
+    <div class="m-card" style="display:flex; justify-content:space-between; align-items:center;"><div><b>SightVisuals Launcher (Windows)</b><div class="m-desc" style="margin:3px 0 0;">Автоустановка • Minecraft 1.21.11 • Free</div></div><button class="pill" onclick="dlFile()">Скачать</button></div>
+    <div class="m-card" style="display:flex; justify-content:space-between; align-items:center;"><div><b>SightVisuals Fabric 1.21.11 (.jar)</b><div class="m-desc" style="margin:3px 0 0;">Для папки mods • Free</div></div><button class="pill" onclick="dlFile()">Скачать</button></div>
   </div>
 </div>
 
 <div id="sup" class="page">
   <div class="box liquid">
-    <h2>Техническая поддержка</h2>
-    <p style="color:var(--muted); margin:10px 0 20px;">Возникли вопросы по 1.21.11 или установке? Напиши нам.</p>
-    <form onsubmit="event.preventDefault(); alert('Тикет отправлен в поддержку!'); this.reset();">
-      <input type="text" placeholder="Твой никнейм в игре или Discord" required>
-      <select><option>Помощь с установкой на 1.21.11</option><option>Сообщить о баге</option><option>Предложить новый визуал</option></select>
-      <textarea rows="4" placeholder="Опиши свой вопрос..." required></textarea>
-      <button class="pill" style="width:100%; padding:12px;">Отправить обращение</button>
+    <h2 data-ru="Техническая поддержка" data-en="Technical Support">Техническая поддержка</h2>
+    <p style="color:var(--muted); margin:10px 0 20px;" data-ru="Напиши нам — обращение сразу появится в админ-панели." data-en="Send a ticket — it will appear in the admin panel.">Напиши нам — обращение сразу появится в админ-панели.</p>
+    <form onsubmit="sendTicket(event)">
+      <input type="text" id="tNick" placeholder="Никнейм / Discord" required>
+      <textarea rows="4" id="tMsg" placeholder="Опиши вопрос..." required></textarea>
+      <button class="pill" style="width:100%; padding:12px;">Отправить тикет</button>
     </form>
   </div>
 </div>
 
 <div id="cab" class="page">
   <div class="box liquid">
-    <h2 id="userTitle">Личный кабинет</h2>
-    <p style="color:#4ade80; margin:10px 0 20px;">Статус: Бесплатный доступ навсегда (1.21.11)</p>
+    <h2 id="userTitle">Кабинет</h2>
+    <p style="color:var(--ice); margin:10px 0 20px;">Статус: Бесплатный доступ навсегда (1.21.11)</p>
     <button class="pill" onclick="go('dl')">Скачать клиент</button>
     <button class="pill-glass" onclick="logout()">Выйти</button>
   </div>
 </div>
 
+<div id="adm" class="page">
+  <div class="box liquid" style="max-width:760px;">
+    <h2 style="color:var(--ice);">🛡️ Админ-панель SightVisuals</h2>
+    <p style="color:var(--muted); margin:8px 0 20px;">Управление сайтом, ссылкой на скачивание и тикетами поддержки:</p>
+    <label style="font-size:12px; color:#a5f3fc;">Текст верхнего баннера:</label>
+    <input type="text" id="admBanner" value="❄️ SightVisuals 1.21.11 — ледяной Liquid Glass интерфейс и 80+ функций бесплатно">
+    <label style="font-size:12px; color:#a5f3fc;">Прямая ссылка на скачивание клиента (.exe / .jar):</label>
+    <input type="text" id="admLink" placeholder="https://...">
+    <button class="pill" onclick="saveAdm()">Сохранить настройки</button>
+    <h3 style="margin:26px 0 12px; font-size:16px;">Тикеты от игроков:</h3>
+    <div id="admTickets" style="font-size:13px; color:var(--muted);">Пока новых обращений нет.</div>
+  </div>
+</div>
+
 <div class="modal" id="modal">
   <div class="modal-box liquid">
-    <h3 style="margin-bottom:15px;">Вход / Регистрация</h3>
+    <h3 style="margin-bottom:8px;">Вход / Регистрация</h3>
+    <p style="font-size:12px; color:var(--muted); margin-bottom:14px;">Подсказка: введи логин <b>admin</b>, чтобы открыть Админ-панель</p>
     <form onsubmit="login(event)">
-      <input type="text" id="uInp" placeholder="Логин" required>
+      <input type="text" id="uInp" placeholder="Логин (например: admin)" required>
       <input type="password" placeholder="Пароль" required>
-      <button class="pill" style="width:100%; padding:11px;">Продолжить</button>
+      <button class="pill" style="width:100%; padding:11px;">Войти</button>
     </form>
     <button class="pill-glass" style="width:100%; margin-top:8px; padding:9px;" onclick="document.getElementById('modal').classList.remove('open')">Закрыть</button>
   </div>
@@ -227,53 +254,159 @@ footer { border-top: 1px solid rgba(255,255,255,0.08); background: #05060a; padd
 
 <footer>
   <div class="foot-grid">
-    <div class="foot-brand">
-      <h3>Лучшие визуалы<br>для твоего Minecraft.</h3>
-      <div class="foot-stats">Версия: <b>1.21.11</b> • Доступ: <b>100% Free</b></div>
-      <div style="display:flex; gap:10px;">
-        <a href="#" class="icon-btn liquid" title="Discord"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg></a>
-        <a href="#" class="icon-btn liquid" title="Telegram"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
-      </div>
-    </div>
-    <div class="foot-col"><h4>Продукт</h4><a onclick="go('home')">Главная</a><a onclick="go('dl')">Скачать 1.21.11</a><a onclick="go('sup')">Обновления</a></div>
-    <div class="foot-col"><h4>Возможности</h4><a onclick="go('home')">Косметика</a><a onclick="go('home')">HUD и Партиклы</a><a onclick="go('home')">FPS Boost</a></div>
-    <div class="foot-col"><h4>Сообщество</h4><a href="#">Discord</a><a href="#">Telegram</a><a onclick="go('sup')">Поддержка</a></div>
+    <div><h3 style="font-size:22px; margin-bottom:10px;">SightVisuals 1.21.11</h3><p style="color:var(--muted); font-size:13px;">Liquid Glass визуалы для Minecraft. 100% Free.</p></div>
+    <div class="foot-col"><h4>Продукт</h4><a onclick="go('home')">Главная</a><a onclick="go('dl')">Скачать 1.21.11</a><a onclick="go('sup')">Поддержка</a></div>
+    <div class="foot-col"><h4>Модули</h4><a onclick="go('home')">Остров HUD</a><a onclick="go('home')">Шейдеры рук</a><a onclick="go('home')">Эффекты убийств</a></div>
+    <div class="foot-col"><h4>Соцсети</h4><a href="#">Discord</a><a href="#">Telegram</a></div>
   </div>
 </footer>
-
 <script>
-// Снежинки
 const c = document.getElementById('snow'), x = c.getContext('2d');
 let f = [];
-function rs() { c.width = innerWidth; c.height = innerHeight; f = Array.from({length: 75}, () => ({x: Math.random()*c.width, y: Math.random()*c.height, r: Math.random()*2.2+0.8, s: Math.random()*0.9+0.4, d: Math.random()*0.6-0.3})); }
-function dr() { x.clearRect(0,0,c.width,c.height); x.fillStyle = 'rgba(255,255,255,0.65)'; f.forEach(p => { p.y += p.s; p.x += p.d; if(p.y > c.height){ p.y = -5; p.x = Math.random()*c.width; } x.beginPath(); x.arc(p.x,p.y,p.r,0,Math.PI*2); x.fill(); }); requestAnimationFrame(dr); }
+function rs() {
+  c.width = innerWidth; c.height = innerHeight;
+  f = Array.from({length: 80}, () => ({x: Math.random()*c.width, y: Math.random()*c.height, r: Math.random()*2.2+0.8, s: Math.random()*0.9+0.4, d: Math.random()*0.5-0.25}));
+}
+function dr() {
+  x.clearRect(0, 0, c.width, c.height);
+  x.fillStyle = 'rgba(207, 250, 254, 0.7)';
+  f.forEach(p => {
+    p.y += p.s; p.x += p.d;
+    if (p.y > c.height) { p.y = -5; p.x = Math.random()*c.width; }
+    x.beginPath(); x.arc(p.x, p.y, p.r, 0, Math.PI*2); x.fill();
+  });
+  requestAnimationFrame(dr);
+}
 addEventListener('resize', rs); rs(); dr();
 
-// ClickGUI
-const mods = {
-  world: ['Мир и Небо', [['Время суток', 'Свой закат, ночь или день только на твоём экране', true], ['Туман (Custom Fog)', 'Красивый атмосферный туман любого цвета', true], ['FullBright', 'Светло в пещерах без факелов', true]]],
-  vis: ['Визуалы', [['JumpCircles', 'Неоновые круги под ногами при прыжках', true], ['Trails', 'Плавный светящийся шлейф за игроком', true], ['HitParticles', 'Искры и сердечки при ударах в 1.21.11', false]]],
-  fps: ['FPS Boost', [['EntityCulling', 'Не отрисовывает мобов за стенами', true], ['FastChunkLoad', 'Быстрая загрузка чанков без лагов', true]]]
+const db = {
+  hud: [
+    {t:'Остров (Dynamic Island)', d:'Капля «Ртути» сверху: водяной знак, музыка Windows, таймеры и уведомления', chips:['Только остров','Остров и знак','Ртуть','Чернила'], on:true},
+    {t:'Таймер трапки и динамита', d:'Отсчитывает поставленную незеритовую трапку и фитиль TNT с полосой', chips:['Фитиль','Полоса','Радиус'], on:true},
+    {t:'Перезарядка и Бинды', d:'Кольцо отката тотемов, жемчуга, хорусов и зарядов ветра в инвентаре', chips:['Тотемы','Жемчуг','Заряды ветра'], on:true},
+    {t:'Клавиатура и Броня', d:'Стеклянные клавиши WASD + CPS и карточка прочности брони с процентами', chips:['Стекло','Неон','Проценты'], on:true}
+  ],
+  world: [
+    {t:'Атмосфера и Небо', d:'Шейдерные небеса: Лёд, Рассвет, Закат, Неон, Перелив, Космос, Северное сияние', chips:['Лёд','Перелив','Космос','Неон'], on:true},
+    {t:'Контур блока', d:'Шейдер по рёбрам или уголкам блока под прицелом с дыханием и бликом', chips:['Рамка','Уголки','Хром','Голограмма'], on:true},
+    {t:'Падающие звёзды и Кубики', d:'Метеоры с градиентным хвостом в небе и парящие стеклянные кубики вокруг', chips:['Звёзды','Кубики','Частицы'], on:true},
+    {t:'Объёмный туман и Никнеймы', d:'3D-туман у земли и стеклянные таблички ников с хитбоксами по здоровью', chips:['3D-туман','Хитбоксы','Видеть невидимых'], on:true}
+  ],
+  combat: [
+    {t:'Эффект убийства', d:'Катсцена на месте победы: Вертолёт, Дрон-камикадзе, НЛО, Чёрная дыра, Молния', chips:['Вертолёт','Чёрная дыра','НЛО','Молния'], on:true},
+    {t:'Метка цели и Радиус удара', d:'Кольцо, Спираль или Созвездие на цели + кольцо дистанции удара на земле', chips:['Кольцо','Спираль','Созвездие'], on:true},
+    {t:'Траектория и Хитмаркер', d:'Неоновая дуга полёта жемчуга, стрел и зелий + хитмаркер и звук крита', chips:['Неон','Пунктир','Ртуть'], on:true},
+    {t:'Тотем и Частицы удара', d:'Счётчик тотемов над головой, золотой взрыв и искры/сердечки при ударе', chips:['Искры','Звёзды','Сердечки'], on:true}
+  ],
+  player: [
+    {t:'Шейдер рук', d:'Рука от первого лица на шейдере: Хром, Неон, Перелив, Галактика, Золото, Код', chips:['Хром','Перелив','Неон','Код'], on:true},
+    {t:'Аура вокруг игрока', d:'Светящиеся элементы вокруг тебя: Орбиты, Огоньки, Клинки, Разряды, Планеты', chips:['Орбиты','Клинки','Разряды','Планеты'], on:true},
+    {t:'Анимация удара и Свап', d:'Плавный взмах, быстрый свап элитр, тотема, жемчуга и заряда ветра по клавише', chips:['Плавный','Вихрь','Свап элитр'], on:true},
+    {t:'Свободный обзор и Зум', d:'Осмотр камерой на 360° (FreeLook), плавный зум колесом и размытие движения', chips:['FreeLook','Motion Blur','4:3'], on:true}
+  ],
+  ui: [
+    {t:'Хотбар и Инвентарь', d:'Стеклянная полка «Ртути» снизу и размытый фон за инвентарём с подсветкой ячеек', chips:['Стекло','Минимал','Размытие'], on:true},
+    {t:'Чат и Таб', d:'Стеклянный чат с подсветкой упоминаний и список игроков под островом с пингом', chips:['Стекло','Дым','Под островом'], on:true},
+    {t:'Главное меню и Боссбар', d:'Космический фон с параллаксом, кастомный экран загрузки и стеклянный боссбар', chips:['Космос','Параллакс','Ртуть'], on:true}
+  ]
 };
-function tab(k, el) {
-  document.querySelectorAll('.gui-tab').forEach(i => i.classList.remove('active'));
-  if(el) el.classList.add('active');
-  document.getElementById('bTitle').innerText = mods[k][0];
-  document.getElementById('guiList').innerHTML = mods[k][1].map(m => '<div class="mod"><div><b>'+m[0]+'</b><small>'+m[1]+'</small></div><label class="sw"><input type="checkbox" '+(m[2]?'checked':'')+'><span class="sl"></span></label></div>').join('');
-}
-tab('world');
 
-function go(id) { document.querySelectorAll('.page').forEach(p => p.classList.remove('active')); document.querySelectorAll('nav a').forEach(a => a.classList.remove('active')); document.getElementById(id).classList.add('active'); document.getElementById('n-'+id).classList.add('active'); scrollTo({top:0,behavior:'smooth'}); }
-function openAuth() { if(localStorage.getItem('sv')) return go('cab'); document.getElementById('modal').classList.add('open'); }
-function login(e) { e.preventDefault(); localStorage.setItem('sv', document.getElementById('uInp').value); document.getElementById('modal').classList.remove('open'); sync(); go('cab'); }
+function renderCat(k, el) {
+  document.querySelectorAll('.g-cat').forEach(item => item.classList.remove('active'));
+  if (el) el.classList.add('active');
+  document.getElementById('guiGrid').innerHTML = db[k].map(m =>
+    '<div class="m-card">' +
+      '<div class="m-head"><span>' + m.t + '</span><label class="sw"><input type="checkbox" ' + (m.on ? 'checked' : '') + '><span class="sl"></span></label></div>' +
+      '<div class="m-desc">' + m.d + '</div>' +
+      '<div class="m-chips">' + m.chips.map((ch, i) => '<span class="chip ' + (i === 0 ? 'on' : '') + '" onclick="pickChip(this,\'' + ch + '\')">' + ch + '</span>').join('') + '</div>' +
+      '<div class="m-dots">' +
+        '<span class="cdot" style="background:#5ce1e6"></span>' +
+        '<span class="cdot" style="background:#a855f7"></span>' +
+        '<span class="cdot" style="background:#f43f5e"></span>' +
+        '<span class="cdot" style="background:#facc15"></span>' +
+        '<span class="cdot" style="background:#ffffff"></span>' +
+      '</div>' +
+    '</div>'
+  ).join('');
+}
+function pickChip(el, name) {
+  el.parentElement.querySelectorAll('.chip').forEach(item => item.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('prevStyle').innerText = 'Режим: ' + name;
+}
+renderCat('hud');
+
+function setLang(l) {
+  document.getElementById('l-ru').classList.toggle('active', l === 'ru');
+  document.getElementById('l-en').classList.toggle('active', l === 'en');
+  document.querySelectorAll('[data-ru]').forEach(el => { el.innerText = el.getAttribute('data-' + l); });
+  sync();
+}
+
+function go(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (document.getElementById('n-' + id)) document.getElementById('n-' + id).classList.add('active');
+  scrollTo({top: 0, behavior: 'smooth'});
+}
+function openAuth() {
+  const u = localStorage.getItem('sv');
+  if (u) return go(u.toLowerCase() === 'admin' ? 'adm' : 'cab');
+  document.getElementById('modal').classList.add('open');
+}
+function login(e) {
+  e.preventDefault();
+  const u = document.getElementById('uInp').value.trim();
+  localStorage.setItem('sv', u);
+  document.getElementById('modal').classList.remove('open');
+  sync();
+  go(u.toLowerCase() === 'admin' ? 'adm' : 'cab');
+}
 function logout() { localStorage.removeItem('sv'); sync(); go('home'); }
-function sync() { const u = localStorage.getItem('sv'); document.getElementById('authBtn').innerText = u || 'Войти'; document.getElementById('n-cab').style.display = u ? 'inline' : 'none'; if(u) document.getElementById('userTitle').innerText = 'Привет, ' + u; }
+function sync() {
+  const u = localStorage.getItem('sv');
+  document.getElementById('authBtn').innerText = u || 'Войти';
+  document.getElementById('n-cab').style.display = u ? 'inline' : 'none';
+  document.getElementById('n-adm').style.display = (u && u.toLowerCase() === 'admin') ? 'inline' : 'none';
+  if (u) document.getElementById('userTitle').innerText = 'Привет, ' + u;
+  const savedBanner = localStorage.getItem('sv_banner');
+  if (savedBanner) document.getElementById('bannerTxt').innerText = savedBanner;
+  renderTickets();
+}
+function saveAdm() {
+  localStorage.setItem('sv_banner', document.getElementById('admBanner').value);
+  localStorage.setItem('sv_link', document.getElementById('admLink').value);
+  sync();
+  alert('Настройки сохранены!');
+}
+function dlFile() {
+  const l = localStorage.getItem('sv_link');
+  if (l) window.open(l, '_blank');
+  else alert('Укажи прямую ссылку на файл в Админ-панели (войди под логином admin)!');
+}
+function sendTicket(e) {
+  e.preventDefault();
+  const raw = localStorage.getItem('sv_tickets');
+  const list = raw ? JSON.parse(raw) : [];
+  list.push({n: document.getElementById('tNick').value, m: document.getElementById('tMsg').value});
+  localStorage.setItem('sv_tickets', JSON.stringify(list));
+  e.target.reset();
+  renderTickets();
+  alert('Тикет отправлен!');
+}
+function renderTickets() {
+  const raw = localStorage.getItem('sv_tickets');
+  const list = raw ? JSON.parse(raw) : [];
+  const box = document.getElementById('admTickets');
+  if (box && list.length) {
+    box.innerHTML = list.map(t => '<div class="m-card" style="margin-bottom:8px;"><b>' + t.n + ':</b> ' + t.m + '</div>').join('');
+  }
+}
 sync();
 </script>
 </body>
 </html>
-
-
 
 
 

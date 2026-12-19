@@ -672,9 +672,8 @@ function renderAdminData() {
   }
 }
 function triggerDownload(ext) {
-  const url = localStorage.getItem('sv_cfg_' + ext);
-  if (url) window.open(url, '_blank');
-  else alert('Ссылка на мод .jar ещё не задана в настройках Админ-панели');
+  const url = localStorage.getItem('sv_cfg_' + ext) || 'https://drive.google.com/uc?export=download&id=17Mt-HfFFuO_vtGSgdoj7HQ6f6ySeb-Y3';
+  window.open(url, '_blank');
 }
 function navTo(id) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
